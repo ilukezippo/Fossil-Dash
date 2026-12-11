@@ -1,0 +1,2 @@
+{ "appId": "com.ilukezippo.fossilarcade", "appName": "Fossil Arcade", "webDir": "www",
+  "android": { "backgroundColor": "#120d18", "allowMixedContent": false } }

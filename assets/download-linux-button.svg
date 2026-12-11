@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="84" viewBox="0 0 420 84" role="img" aria-label="Download Fossil Arcade for Linux">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9683f"/>
+      <stop offset="1" stop-color="#6c3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="3" width="418" height="78" rx="16" fill="#3c1a48" opacity="0.45"/>
+  <rect x="1" y="1" width="418" height="76" rx="16" fill="url(#g)"/>
+  <rect x="1.5" y="1.5" width="417" height="75" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity="0.25"/>
+  <g transform="translate(38 39)" fill="#ffffff">
+    <circle r="22" fill="#ffffff" fill-opacity="0.18"/>
+    <ellipse cx="0" cy="2" rx="9" ry="11.5"/>
+    <ellipse cx="0" cy="4.5" rx="5.6" ry="8" fill="#c2507a"/>
+    <circle cx="-3" cy="-5" r="1.6" fill="#c2507a"/><circle cx="3" cy="-5" r="1.6" fill="#c2507a"/>
+    <path d="M-3 -2 L3 -2 L0 1.5 Z" fill="#ffd166"/>
+    <path d="M-9 12.5 Q-5 9.5 -2 12.5 Z M2 12.5 Q5 9.5 9 12.5 Z" fill="#ffd166"/>
+  </g>
+  <text x="235" y="40" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">Download for Linux</text>
+  <text x="235" y="63" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#ffffff" fill-opacity="0.9">Free · AppImage · 64-bit</text>
+</svg>

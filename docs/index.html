@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fossil Arcade: 10 Classic Arcade Games in 3D with Dinosaurs (Free, No Ads)</title>
+<meta name="description" content="Free arcade game collection for Android, Windows, Linux and the browser: a Chrome dino runner, Flappy Bird, Subway Surfers, Jetpack Joyride, Tetris, Arkanoid, Pinball, Snake, Bounce and Sokoban style games, rebuilt in 3D with animated dinosaurs. Touch, keyboard and controller. No ads.">
+<meta name="keywords" content="chrome dino game, dinosaur game, arcade games collection, flappy bird, tetris, subway surfers, jetpack joyride, arkanoid, pinball, snake, bounce nokia, sokoban, free games no ads, android games apk, controller games, 3d browser game, open source game">
+<link rel="canonical" href="https://ilukezippo.github.io/Fossil-Dash/">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#120d1c">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fossil Arcade: ten classic arcade games, one cartridge, dinosaurs everywhere">
+<meta property="og:description" content="Fossil Dash and nine more games you already know, rebuilt in 3D with animated dinosaurs. Free for Android, Windows, Linux and the browser.">
+<meta property="og:url" content="https://ilukezippo.github.io/Fossil-Dash/">
+<meta property="og:image" content="https://ilukezippo.github.io/Fossil-Dash/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Fossil Arcade",
+  "alternateName": "Fossil Dash",
+  "applicationCategory": "GameApplication",
+  "genre": ["Arcade", "Runner", "Puzzle"],
+  "operatingSystem": "Android 6.0 or newer, Windows 10/11, Linux, web browser",
+  "gamePlatform": ["Android", "Windows", "Linux", "Web browser"],
+  "softwareVersion": "2.0.0",
+  "description": "Ten classic arcade games rebuilt in 3D with animated dinosaurs: Fossil Dash, Flappy Ptero, Rail Rush, Jetpack Jax, Fossil Blocks, Amber Breaker, Meteor Pinball, Neon Snake, Red Bounce and Cave Pusher.",
+  "url": "https://ilukezippo.github.io/Fossil-Dash/",
+  "downloadUrl": "https://github.com/ilukezippo/Fossil-Dash/releases/latest",
+  "screenshot": "https://ilukezippo.github.io/Fossil-Dash/img/og.jpg",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": {"@type": "Person", "name": "ilukezippo (BoYaqoub)", "url": "https://github.com/ilukezippo"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is Fossil Arcade free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free and open source under the MIT License, with no ads and no in-app purchases."}},
+    {"@type": "Question", "name": "Can I play with a controller?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every game works with an Xbox, PlayStation or other standard controller, as well as a keyboard or touch."}},
+    {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Android, Windows and Linux apps include everything and need no internet. Only the optional cloud save goes online."}},
+    {"@type": "Question", "name": "Why isn't it on Google Play?", "acceptedAnswer": {"@type": "Answer", "text": "It is installed from its GitHub releases page instead, built from public source code."}}
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --desk: #120d1c; --page: #171124; --ink: #f6f1e7; --muted: #b9aecb;
+  --card: #1f1730; --card-2: #2a1f3f; --line: #34284b;
+  --orange: #ff9a45; --plum: #a8457c; --green: #5fbf7a; --teal: #2f7f72; --sun: #ffd58a;
+  --grad: linear-gradient(120deg, var(--orange), var(--plum));
+  --grad-green: linear-gradient(120deg, var(--green), var(--teal));
+  --link: #ffb37a;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --page: #fbf6ef; --ink: #20172e; --muted: #6a5d7a; --card: #ffffff; --card-2: #f4ece2; --line: #e6dccf; --link: #b4436f;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.55 "Figtree", "Segoe UI", system-ui, sans-serif; }
+a { color: var(--link); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, .brand { font-family: "Unbounded", "Figtree", sans-serif; }
+.wrap { width: min(1140px, 100% - 32px); margin-inline: auto; }
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* top bar */
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: #f6f1e7; text-decoration: none; }
+.brand img { width: 32px; height: 32px; border-radius: 9px; }
+.bar nav { display: flex; gap: 22px; font-size: 15px; }
+.bar nav a { color: #b9aecb; text-decoration: none; }
+.bar nav a:hover { color: #fff; }
+
+/* hero */
+.hero { color: #f6f1e7; background:
+  radial-gradient(900px 520px at 85% 10%, rgba(255,154,69,.30), transparent 60%),
+  radial-gradient(700px 520px at 65% 95%, rgba(168,69,124,.35), transparent 60%),
+  var(--desk); }
+.hero .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; padding: 40px 0 72px; }
+.hero h1 { font-size: clamp(36px, 5.2vw, 62px); line-height: 1.04; letter-spacing: -0.02em; font-weight: 800; margin: 0 0 22px; }
+.hero h1 span { display: block; }
+.lede { font-size: 19px; color: #c9bfd6; max-width: 46ch; margin: 0 0 28px; }
+.cta { display: grid; gap: 12px; max-width: 420px; }
+.btn { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: #fff; border-radius: 18px; padding: 12px 22px 12px 14px; font-weight: 700; }
+.btn svg { width: 42px; height: 42px; flex: none; }
+.btn .t { display: grid; gap: 3px; }
+.btn .m { font-size: 20px; font-weight: 800; line-height: 1.1; }
+.btn .s { font-size: 13px; font-weight: 600; opacity: .9; line-height: 1.1; }
+.btn-main { background: var(--grad); box-shadow: 0 3px 0 rgba(90,31,69,.6), 0 12px 30px rgba(255,120,80,.30); }
+.btn-play { background: var(--grad-green); box-shadow: 0 3px 0 rgba(29,74,64,.7), 0 12px 30px rgba(95,191,122,.25); }
+.btn:hover { filter: brightness(1.07); } .btn:active { transform: translateY(2px); }
+.mini { display: flex; gap: 10px; flex-wrap: wrap; }
+.mini a { flex: 1 1 0; min-width: 150px; justify-content: center; padding: 12px 16px; border-radius: 14px; background: #2a1f3f; border: 1px solid #3d2f57; color: #f6f1e7; font-size: 15px; gap: 8px; }
+.mini a svg { width: 20px; height: 20px; }
+.fine { font-size: 14px; color: #a99dbd; margin-top: 14px; }
+.fine a { color: #ffb37a; }
+.screen { border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 40px 80px rgba(0,0,0,.5); background: #000; aspect-ratio: 16 / 9; position: relative; }
+.screen img { width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; position: absolute; inset: 0; }
+.dots { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+.dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: #4a3c63; cursor: pointer; }
+.dots button.on { background: var(--orange); width: 24px; border-radius: 9px; }
+
+/* sections */
+section { padding: 72px 0; }
+section h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -0.01em; margin: 0 0 10px; line-height: 1.15; }
+.sub { color: var(--muted); font-size: 18px; margin: 0 0 36px; max-width: 62ch; }
+.eyebrow { font: 700 12px/1 "Figtree", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; display: block; }
+
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.game { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.game img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+.game div { padding: 14px 16px 18px; }
+.game h3 { font-size: 17px; margin: 0 0 2px; }
+.game .like { font-size: 13px; color: var(--orange); font-weight: 700; }
+.game p { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+
+.cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.who { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 10px 12px 16px; text-align: center; }
+.who img { width: 100%; aspect-ratio: 1; object-fit: contain; background: radial-gradient(circle at 50% 70%, rgba(255,154,69,.18), transparent 65%); border-radius: 12px; }
+.who b { display: block; font-family: "Unbounded", sans-serif; font-size: 15px; margin-top: 6px; }
+.who span { display: block; font-size: 13px; color: var(--muted); }
+.who em { display: block; font-style: normal; font-size: 13px; color: var(--link); margin-top: 6px; }
+
+.feat { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.feat div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+.feat h3 { font-size: 16px; margin: 0 0 6px; }
+.feat p { margin: 0; color: var(--muted); font-size: 15px; }
+
+table { border-collapse: collapse; width: 100%; background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); font-size: 15px; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--card-2); font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.steps div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+.steps h3 { font-size: 16px; margin: 0 0 8px; }
+.steps p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+
+details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
+summary { cursor: pointer; font-weight: 700; }
+details p { color: var(--muted); margin: 10px 0 0; }
+
+.band { background: var(--desk); color: #f6f1e7; text-align: center; }
+.band h2 { color: #f6f1e7; }
+.band .cta { margin: 0 auto; }
+
+footer { padding: 28px 0 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero .split { grid-template-columns: 1fr; padding-top: 16px; }
+  .hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="32" height="32">Fossil Arcade</a>
+    <nav aria-label="Page">
+      <a class="hide-sm" href="#games">Games</a>
+      <a class="hide-sm" href="#cast">Characters</a>
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#install">Install</a>
+      <a href="https://github.com/ilukezippo/Fossil-Dash">GitHub</a>
+    </nav>
+  </div>
+  <div class="wrap split">
+    <div>
+      <h1><span>Ten arcade classics.</span><span>One cartridge.</span><span class="grad-text">Dinosaurs everywhere.</span></h1>
+      <p class="lede">Fossil Dash and nine more games you already know, from Flappy Bird to Tetris and Subway Surfers, rebuilt in 3D with animated characters. Play with touch, a keyboard or a controller. Free, no ads.</p>
+      <div class="cta">
+        <a class="btn btn-main" data-dl="apk" href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.0/FossilArcade-Android-2.0.0.apk">
+          <svg viewBox="-24 -24 48 48" aria-hidden="true" fill="#fff"><circle r="22" fill-opacity=".18"/><path d="M-12.5 6 A12.5 12.5 0 0 1 12.5 6 Z"/><path d="M-8 -7.5 L-5 -2.5 M8 -7.5 L5 -2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="-5" cy="1" r="1.7" fill="#e0683a"/><circle cx="5" cy="1" r="1.7" fill="#e0683a"/></svg>
+          <span class="t"><span class="m">Download for Android</span><span class="s">Free · No ads · Android 6.0 and newer</span></span>
+        </a>
+        <div class="mini">
+          <a class="btn" data-dl="exe" href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.0/FossilArcade-Windows-2.0.0-portable.exe"><svg viewBox="-14 -14 28 28" fill="#fff" aria-hidden="true"><path d="M-11 -10 L-1 -11.4 V-1 H-11 Z M1 -11.7 L12 -13 V-1 H1 Z M-11 1 H-1 V11.4 L-11 10 Z M1 1 H12 V13 L1 11.7 Z"/></svg>Windows</a>
+          <a class="btn" data-dl="appimage" href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.0/FossilArcade-Linux-2.0.0.AppImage"><svg viewBox="-14 -14 28 28" aria-hidden="true"><ellipse cx="0" cy="1" rx="8" ry="10.5" fill="#fff"/><ellipse cx="0" cy="3.5" rx="5" ry="7" fill="#c2507a"/><path d="M-2.6 -3 L2.6 -3 L0 0.5 Z" fill="#ffd166"/></svg>Linux</a>
+        </div>
+        <a class="btn btn-play" href="play/">
+          <svg viewBox="-24 -24 48 48" aria-hidden="true" fill="#fff"><circle r="22" fill-opacity=".18"/><path d="M-6 -10 L11 0 L-6 10 Z"/></svg>
+          <span class="t"><span class="m">Play in your browser</span><span class="s">Nothing to install · Keyboard, controller or touch</span></span>
+        </a>
+      </div>
+      <p class="fine">Version <span data-ver>2.0.0</span>. Free and open source, MIT License. <a href="#install">How to install</a></p>
+    </div>
+    <div>
+      <div class="screen" id="slides" aria-label="Screenshots">
+        <img src="img/hub.webp" alt="The Fossil Arcade menu with ten games" width="960" height="540">
+        <img src="img/dash.webp" alt="Fossil Dash" width="960" height="540" style="opacity:0" loading="lazy">
+        <img src="img/rails.webp" alt="Rail Rush" width="960" height="540" style="opacity:0" loading="lazy">
+        <img src="img/flappy.webp" alt="Flappy Ptero" width="960" height="540" style="opacity:0" loading="lazy">
+        <img src="img/pusher.webp" alt="Cave Pusher" width="960" height="540" style="opacity:0" loading="lazy">
+        <img src="img/blocks.webp" alt="Fossil Blocks" width="960" height="540" style="opacity:0" loading="lazy">
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</div>
+
+<section id="games">
+  <div class="wrap">
+    <span class="eyebrow">Ten games</span>
+    <h2>The games you know, with a dinosaur-age twist</h2>
+    <p class="sub">Each one has a familiar name, its own music, sounds, best score and saved progress, and works with touch, a keyboard or a controller.</p>
+    <div class="games">
+      <div class="game"><img src="img/dash.webp" alt="Fossil Dash" loading="lazy" width="960" height="540"><div><span class="like">Like the Chrome dinosaur game</span><h3>Fossil Dash</h3><p>Five worlds, a campaign with stars, endless mode, power-ups, embers to continue and seven runners to unlock.</p></div></div>
+      <div class="game"><img src="img/flappy.webp" alt="Flappy Ptero" loading="lazy" width="960" height="540"><div><span class="like">Like Flappy Bird</span><h3>Flappy Ptero</h3><p>Tap to flap a pterosaur through horsetail stalks, past volcanoes and grazing brachiosaurs.</p></div></div>
+      <div class="game"><img src="img/rails.webp" alt="Rail Rush" loading="lazy" width="960" height="540"><div><span class="like">Like Subway Surfers</span><h3>Rail Rush</h3><p>Switch lanes, jump and roll through a canyon rail yard, and ride the ramps up onto the trains.</p></div></div>
+      <div class="game"><img src="img/jetpack.webp" alt="Jetpack Jax" loading="lazy" width="960" height="540"><div><span class="like">Like Jetpack Joyride</span><h3>Jetpack Jax</h3><p>Hold to fly an astronaut through a volcano lab full of zappers, missiles and lasers.</p></div></div>
+      <div class="game"><img src="img/blocks.webp" alt="Fossil Blocks" loading="lazy" width="960" height="540"><div><span class="like">Like Tetris</span><h3>Fossil Blocks</h3><p>Hold, ghost piece and smooth soft drop. Every level brings a new theme and a new song.</p></div></div>
+      <div class="game"><img src="img/breaker.webp" alt="Amber Breaker" loading="lazy" width="960" height="540"><div><span class="like">Like Arkanoid</span><h3>Amber Breaker</h3><p>Paddle, orb and bricks, with power-up capsules, multi-ball and lasers.</p></div></div>
+      <div class="game"><img src="img/pinball.webp" alt="Meteor Pinball" loading="lazy" width="960" height="540"><div><span class="like">Like Space Cadet pinball</span><h3>Meteor Pinball</h3><p>Flippers, pop bumpers, slingshots, rollover lanes and a meteor crater.</p></div></div>
+      <div class="game"><img src="img/snake.webp" alt="Neon Snake" loading="lazy" width="960" height="540"><div><span class="like">Like Snake</span><h3>Neon Snake</h3><p>The classic with smooth movement, star fruit and a neon look.</p></div></div>
+      <div class="game"><img src="img/bounce.webp" alt="Red Bounce" loading="lazy" width="960" height="540"><div><span class="like">Like Nokia Bounce</span><h3>Red Bounce</h3><p>Roll and bounce through 10 levels of rings, springs, spikes and checkpoints.</p></div></div>
+      <div class="game"><img src="img/pusher.webp" alt="Cave Pusher" loading="lazy" width="960" height="540"><div><span class="like">Like Sokoban</span><h3>Cave Pusher</h3><p>A caveman pushes boulders onto glowing rune circles. Undo and Restart whenever you're stuck.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cast" style="background:var(--card-2)">
+  <div class="wrap">
+    <span class="eyebrow">Nine characters</span>
+    <h2>Alive, not just animated</h2>
+    <p class="sub">Every character is a 3D model that moves like in a game engine: it breathes, blinks and looks around, runs with planted feet, leans into turns, tucks its legs on a jump and squashes when it lands.</p>
+    <div class="cast">
+      <div class="who"><img src="img/cast-pip.webp" alt="Pip the tyrannosaur" loading="lazy" width="320" height="320"><b>Pip</b><span>Tyrannosaur</span><em>Lucky: double power-ups</em></div>
+      <div class="who"><img src="img/cast-rexa.webp" alt="Rexa the raptor" loading="lazy" width="320" height="320"><b>Rexa</b><span>Raptor</span><em>Double jump</em></div>
+      <div class="who"><img src="img/cast-sol.webp" alt="Sol the stegosaurus" loading="lazy" width="320" height="320"><b>Sol</b><span>Stegosaurus</span><em>Ember magnet</em></div>
+      <div class="who"><img src="img/cast-bo.webp" alt="Bo the brachiosaur" loading="lazy" width="320" height="320"><b>Bo</b><span>Brachiosaur</span><em>Shield that grows back</em></div>
+      <div class="who"><img src="img/cast-ptero.webp" alt="Zephyr the pterosaur" loading="lazy" width="320" height="320"><b>Zephyr</b><span>Pterosaur</span><em>Glide over gaps</em></div>
+      <div class="who"><img src="img/cast-tank.webp" alt="Tank the triceratops" loading="lazy" width="320" height="320"><b>Tank</b><span>Triceratops</span><em>Charge through obstacles</em></div>
+      <div class="who"><img src="img/cast-kobi.webp" alt="Moss the ankylosaurus" loading="lazy" width="320" height="320"><b>Moss</b><span>Ankylosaurus</span><em>Armor plating</em></div>
+      <div class="who"><img src="img/cast-jax.webp" alt="Jax the astronaut" loading="lazy" width="320" height="320"><b>Jax</b><span>Astronaut</span><em>Jetpack Jax</em></div>
+      <div class="who"><img src="img/cast-caveman.webp" alt="Bram the caveman" loading="lazy" width="320" height="320"><b>Bram</b><span>Caveman</span><em>Cave Pusher</em></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <span class="eyebrow">Features</span>
+    <h2>Made to be played, not to sell you things</h2>
+    <p class="sub">No ads, no accounts, no in-app purchases. Everything runs on your device.</p>
+    <div class="feat">
+      <div><h3>Real 3D</h3><p>Lighting, shadows, fog and layered worlds with three.js, smooth on phones and PCs.</p></div>
+      <div><h3>Touch, keyboard, controller</h3><p>Xbox and PlayStation controllers with rumble, on-screen buttons on phones, and prompts that follow what you use.</p></div>
+      <div><h3>Music that changes</h3><p>Fossil Blocks plays Korobeiniki, Minuet in G, In the Hall of the Mountain King and Ode to Joy as you level up.</p></div>
+      <div><h3>Progress saved</h3><p>Best scores, stars, unlocked worlds and runners are kept on your device, and can sync with Google or Facebook.</p></div>
+      <div><h3>Works offline</h3><p>The Android, Windows and Linux apps include everything. No internet needed to play.</p></div>
+      <div><h3>Open source</h3><p>Every line is on GitHub under the MIT License. Swap in your own 3D characters if you like.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="controls" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">How to play</span>
+    <h2>Controls</h2>
+    <p class="sub">Each game shows its own controls under Pause → Controls. In Fossil Dash, hold jump longer to jump higher.</p>
+    <div class="scroll"><table>
+      <tr><th></th><th>Touch</th><th>Keyboard</th><th>Controller</th></tr>
+      <tr><td><b>Choose a game</b></td><td>Tap a card</td><td>Arrows + Enter</td><td>D-pad or stick + A</td></tr>
+      <tr><td><b>Jump, flap, fly, rotate</b></td><td>Tap or the on-screen buttons</td><td>Space or ↑</td><td>A</td></tr>
+      <tr><td><b>Move</b></td><td>Swipe or the on-screen pad</td><td>Arrows or WASD</td><td>D-pad or left stick</td></tr>
+      <tr><td><b>Pause</b></td><td>❚❚ button or Back</td><td>Esc or P</td><td>Start</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="install" style="background:var(--card-2)">
+  <div class="wrap">
+    <span class="eyebrow">Install</span>
+    <h2>Get it on your device</h2>
+    <p class="sub">One download per device. Updates appear on the <a href="https://github.com/ilukezippo/Fossil-Dash/releases">releases page</a>.</p>
+    <div class="steps">
+      <div><h3>Android</h3><p>Download the APK on your phone and open it. Allow <b>Install unknown apps</b> once when Android asks, then tap <b>Install</b>.</p><p>If Play Protect hasn't seen the app, tap <b>More details → Install anyway</b>. Android 6.0 or newer.</p><a data-dl="apk" href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.0/FossilArcade-Android-2.0.0.apk">Download the APK</a></div>
+      <div><h3>Windows</h3><p>Download the portable exe and run it. Nothing is installed.</p><p>If SmartScreen warns about an unknown publisher, choose <b>More info → Run anyway</b>. Windows 10 or 11, 64-bit.</p><a data-dl="exe" href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.0/FossilArcade-Windows-2.0.0-portable.exe">Download for Windows</a></div>
+      <div><h3>Linux</h3><p>Download the AppImage, make it executable and run it:</p><p><code>chmod +x FossilArcade-Linux-*.AppImage</code></p><a data-dl="appimage" href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.0/FossilArcade-Linux-2.0.0.AppImage">Download the AppImage</a></div>
+      <div><h3>Browser</h3><p>Play right here, with a keyboard, controller or touch. Progress is kept in your browser.</p><a href="play/">Play now</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow">Questions</span>
+    <h2>FAQ</h2>
+    <details><summary>Is Fossil Arcade free?</summary><p>Yes. It's free and open source under the MIT License, with no ads and no in-app purchases.</p></details>
+    <details><summary>Can I play with a controller?</summary><p>Yes. Every game works with an Xbox, PlayStation or other standard controller, as well as a keyboard or touch.</p></details>
+    <details><summary>Does it work offline?</summary><p>Yes. The apps include everything. Only the optional cloud save goes online.</p></details>
+    <details><summary>Why isn't it on Google Play?</summary><p>It's installed from its GitHub releases page instead, built from the public source code.</p></details>
+    <details><summary>Where is my progress saved?</summary><p>On your device. If you sign in with Google or Facebook, it's also kept in the cloud so it follows you to your other devices. See the <a href="https://github.com/ilukezippo/Fossil-Dash/blob/main/PRIVACY.md">privacy policy</a>.</p></details>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Pick a game. Pick a dinosaur. <span class="grad-text">Play.</span></h2>
+    <p class="sub" style="margin-inline:auto;color:#c9bfd6">Free on Android, Windows, Linux and the web.</p>
+    <div class="cta">
+      <a class="btn btn-main" data-dl="apk" href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.0/FossilArcade-Android-2.0.0.apk"><svg viewBox="-24 -24 48 48" aria-hidden="true" fill="#fff"><circle r="22" fill-opacity=".18"/><path d="M-12.5 6 A12.5 12.5 0 0 1 12.5 6 Z"/><circle cx="-5" cy="1" r="1.7" fill="#e0683a"/><circle cx="5" cy="1" r="1.7" fill="#e0683a"/></svg><span class="t"><span class="m">Download for Android</span><span class="s">Free · No ads</span></span></a>
+      <a class="btn btn-play" href="play/"><svg viewBox="-24 -24 48 48" aria-hidden="true" fill="#fff"><circle r="22" fill-opacity=".18"/><path d="M-6 -10 L11 0 L-6 10 Z"/></svg><span class="t"><span class="m">Play in your browser</span><span class="s">Nothing to install</span></span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Fossil Arcade by <a href="https://github.com/ilukezippo">ilukezippo (BoYaqoub)</a>. MIT License. · <a href="https://ilukezippo.github.io/">More apps</a></span>
+    <nav aria-label="Links">
+      <a href="https://github.com/ilukezippo/Fossil-Dash/releases/latest">Download</a>
+      <a href="https://github.com/ilukezippo/Fossil-Dash/issues">Report a problem</a>
+      <a href="https://github.com/ilukezippo/Fossil-Dash/blob/main/PRIVACY.md">Privacy</a>
+      <a href="https://buymeacoffee.com/ilukezippo">Donate</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // screenshot slideshow
+  var imgs = document.querySelectorAll('#slides img'), dots = document.getElementById('dots'), i = 0, timer;
+  function show(n) { imgs[i].style.opacity = 0; dots.children[i].className = ''; i = n; imgs[i].style.opacity = 1; dots.children[i].className = 'on'; }
+  imgs.forEach(function (_, n) { var b = document.createElement('button'); b.setAttribute('aria-label', 'Screenshot ' + (n + 1)); b.onclick = function () { show(n); clearInterval(timer); }; dots.appendChild(b); });
+  dots.children[0].className = 'on';
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { show((i + 1) % imgs.length); }, 3500);
+})();
+(function () {
+  // point the download buttons at the newest release
+  try {
+    fetch("https://api.github.com/repos/ilukezippo/Fossil-Dash/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel || !rel.assets) return;
+        var pick = { apk: /\.apk$/i, exe: /\.exe$/i, appimage: /\.AppImage$/i };
+        document.querySelectorAll("[data-dl]").forEach(function (a) {
+          var re = pick[a.getAttribute("data-dl")], f = re && rel.assets.filter(function (x) { return re.test(x.name); })[0];
+          if (f) a.href = f.browser_download_url;
+        });
+        var v = String(rel.tag_name || "").replace(/^v/, "");
+        if (v) document.querySelectorAll("[data-ver]").forEach(function (e) { e.textContent = v; });
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

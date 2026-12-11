@@ -1,0 +1,40 @@
+{
+  "name": "fossil-arcade",
+  "productName": "Fossil Arcade",
+  "version": "2.0.0",
+  "description": "Ten arcade games in 3D with animated dinosaurs, for Android, Windows, Linux and the web.",
+  "author": "ilukezippo",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "homepage": "https://github.com/ilukezippo/Fossil-Dash",
+  "scripts": {
+    "build:web": "node tools/models.mjs && node tools/build.mjs",
+    "start": "npm run build:web && electron .",
+    "dist:win": "npm run build:web && electron-builder --win portable --publish never",
+    "dist:linux": "npm run build:web && electron-builder --linux AppImage --publish never",
+    "android:sync": "npm run build:web && cap sync android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.6",
+    "three": "0.158.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.ilukezippo.fossilarcade",
+    "productName": "Fossil Arcade",
+    "artifactName": "FossilArcade-${os}-${version}.${ext}",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["electron/**", "www/**", "package.json"],
+    "win": { "target": "portable", "icon": "build/icon.png" },
+    "portable": { "artifactName": "FossilArcade-Windows-${version}-portable.exe" },
+    "linux": { "target": "AppImage", "icon": "build/icon.png", "category": "Game", "artifactName": "FossilArcade-Linux-${version}.AppImage" }
+  }
+}

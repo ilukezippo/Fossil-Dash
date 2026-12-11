@@ -1,0 +1,8 @@
+/* Embedded fonts: Unbounded, Figtree, JetBrains Mono (SIL Open Font License). The build inlines them. */
+@font-face{font-family:"Figtree";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/figtree-500-latin.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/figtree-700-latin.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/jetbrainsmono-500-latin.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/jetbrainsmono-600-latin.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/jetbrainsmono-700-latin.woff2) format("woff2")}
+@font-face{font-family:"Unbounded";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/unbounded-700-latin.woff2) format("woff2")}
+@font-face{font-family:"Unbounded";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/unbounded-800-latin.woff2) format("woff2")}

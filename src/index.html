@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Fossil Arcade</title>
+<meta name="theme-color" content="#120d1c">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<canvas id="c2d" hidden></canvas>
+<canvas id="c3d" hidden></canvas>
+
+<!-- Hub -->
+<main id="hub">
+  <div class="hub-in">
+    <div class="hub-top">
+      <div class="brand">
+        <span class="eyebrow">Ten games · one cartridge</span>
+        <h1>Fossil <em>Arcade</em></h1>
+        <p>Classic arcade and phone games, rebuilt with dinosaurs. Pick one to play with a keyboard, a controller or a touchscreen.</p>
+      </div>
+      <div class="hub-actions">
+        <button class="b" data-cmd="account" id="hub-account">Sign in</button>
+        <button class="b" data-cmd="settings">Settings</button>
+        <button class="b" data-cmd="quit" id="hub-quit" hidden>Quit</button>
+      </div>
+    </div>
+    <div id="hub-grid"></div>
+    <div class="hub-foot"><span class="prompt" id="hub-prompt"></span></div>
+  </div>
+</main>
+
+<!-- Generic HUD -->
+<div id="ghud">
+  <div class="gh-l"><div class="chip"><span class="gh-name" id="gh-name">Game</span></div><div id="gh-chips"></div></div>
+  <div class="gh-r">
+    <div class="chip stat"><span class="k" id="gh-score-k">Score</span><b id="gh-score">0</b></div>
+    <div class="chip stat"><span class="k">Best</span><b id="gh-best">0</b></div>
+    <button class="chip" id="gh-pause" aria-label="Pause">II</button>
+  </div>
+</div>
+<div id="g-hint"></div>
+<div id="gbtns" hidden></div>
+<div id="vpad" hidden>
+  <div id="vp-dpad"><button class="vb" data-act="up">▲</button><button class="vb" data-act="left">◀</button><button class="vb" data-act="right">▶</button><button class="vb" data-act="down">▼</button></div>
+  <div id="vp-btns"></div>
+</div>
+<div id="g-prompt"></div>
+<div id="g-banner"><span class="eyebrow" id="g-banner-a"></span><b id="g-banner-b"></b></div>
+
+<!-- Overlays -->
+<section class="g-ov" id="g-pause" hidden><div class="panel">
+  <div><span class="eyebrow">Paused</span><h2>Take a breather</h2></div>
+  <div class="menu">
+    <button class="b" data-cmd="resume" data-default>Resume</button>
+    <button class="b" data-cmd="restart">Restart</button>
+    <button class="b" data-cmd="controls">Controls</button>
+    <button class="b" data-cmd="settings">Settings</button>
+    <button class="b" data-cmd="hub">Quit game <small>Back to arcade</small></button>
+  </div>
+</div></section>
+<section class="g-ov" id="g-over" hidden><div class="panel">
+  <div><span class="eyebrow" id="go-eyebrow">Game over</span><h2 id="go-title">Game over</h2></div>
+  <div class="kv" id="go-stats"></div>
+  <p id="go-note"></p>
+  <div class="menu row">
+    <button class="b" data-cmd="next" id="go-next" hidden data-default>Next level</button>
+    <button class="b" data-cmd="restart" id="go-retry" data-default>Retry</button>
+    <button class="b" data-cmd="hub">Quit game</button>
+  </div>
+</div></section>
+<section class="g-ov" id="g-cheats" hidden><div class="panel">
+  <div><span class="eyebrow">Testing tools</span><h2 id="ch-title">Cheats</h2></div>
+  <div class="menu" id="ch-list"></div>
+  <p>Hidden testing menu. Toggles stay on until you turn them off, and scores made while any cheat is on are not saved as bests.</p>
+  <div class="menu row"><button class="b" data-cmd="back">Done</button></div>
+</div></section>
+<section class="g-ov" id="g-controls" hidden><div class="panel wide">
+  <div><span class="eyebrow">How to play</span><h2 id="ct-title">Controls</h2></div>
+  <div class="tbl"><table class="ctl" id="ct-table"></table></div>
+  <p id="ct-about"></p>
+  <div class="menu row"><button class="b" data-cmd="back">Back</button></div>
+</div></section>
+<section class="g-ov" id="g-settings" hidden><div class="panel">
+  <div><span class="eyebrow">Settings</span><h2>Options</h2></div>
+  <div class="menu">
+    <button class="b toggle" data-cmd="s-sfx">Sound effects <span class="v" id="st-sfx"></span></button>
+    <button class="b toggle" data-cmd="s-music">Music <span class="v" id="st-music"></span></button>
+    <button class="b toggle" data-cmd="s-rumble">Controller rumble <span class="v" id="st-rumble"></span></button>
+    <button class="b toggle" data-cmd="s-full">Fullscreen <span class="v" id="st-full"></span></button>
+  </div>
+  <div class="menu row"><button class="b" data-cmd="back">Back</button></div>
+</div></section>
+<section class="g-ov" id="g-account" hidden><div class="panel">
+  <div><span class="eyebrow">Cloud save</span><h2>Your progress, everywhere</h2></div>
+  <p id="ac-status"></p>
+  <div class="menu">
+    <button class="b" data-cmd="g-google" id="ac-google">Continue with Google</button>
+    <button class="b" data-cmd="g-facebook" id="ac-facebook">Continue with Facebook</button>
+    <button class="b" data-cmd="g-sync" id="ac-sync" hidden>Sync now</button>
+    <button class="b" data-cmd="g-signout" id="ac-signout" hidden>Sign out</button>
+  </div>
+  <div class="menu row"><button class="b" data-cmd="back">Back</button></div>
+</div></section>
+<div id="g-toast" class="chip"></div>
+
+<!-- Fossil Dash -->
+<div id="dash" hidden>
+  <canvas id="cv"></canvas>
+
+  <div id="hud">
+    <div class="hud-l">
+      <div class="chip">
+        <div id="lvlName">Ember Dunes</div>
+        <div class="bar"><i id="prog"></i></div>
+      </div>
+      <div id="powers"></div>
+    </div>
+    <div class="hud-r">
+      <div class="chip stat"><span class="k">Distance</span><b><span id="dist">0</span><small>m</small></b></div>
+      <div class="chip stat ember"><span class="k">Embers</span><b id="embers">0</b></div>
+      <div class="chip stat"><span class="k">Score</span><b id="score">0</b></div>
+      <div class="chip stat"><span class="k">Best</span><b id="best">0</b></div>
+      <button class="chip" id="pauseBtn" aria-label="Pause">II</button>
+    </div>
+  </div>
+
+  <div id="touch"><div class="tz l">Hold · Duck</div><div class="tz r">Tap = hop · Hold = high jump</div><button id="abilityBtn" hidden>Charge</button></div>
+  <div id="banner"><span class="eyebrow" id="bannerEy">Biome</span><b id="bannerT">Ember Dunes</b></div>
+
+  <!-- Title -->
+  <section class="screen" id="s-title">
+    <div class="title-wrap">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span class="eyebrow">A runner across five lost worlds</span>
+        <h1>Fossil<br><em>Dash</em></h1>
+        <p>Outrun the end of the world with seven dinosaurs, each with its own ability. Tap to hop, hold to leap. Collect embers to unlock runners and keep going after a crash.</p>
+        <span class="wallet" id="titleWallet">0 embers</span>
+        <span class="prompt" id="titlePrompt"></span>
+      </div>
+      <div class="menu">
+        <button class="b primary" data-act="campaign">Campaign <small id="campMeta">5 worlds</small></button>
+        <button class="b" data-act="endless">Endless <small id="endMeta">Best 0 m</small></button>
+        <button class="b" data-act="chars">Characters <small id="charMeta">Pip</small></button>
+        <button class="b" data-act="help">Controls</button>
+        <button class="b" data-act="settings">Settings</button>
+        <button class="b" data-act="arcade">Arcade <small>All games</small></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Characters -->
+  <section class="screen" id="s-chars" hidden>
+    <div class="chars-wrap">
+      <div class="panel">
+        <div class="row-between"><div><span class="eyebrow">Characters</span><h2>Choose your runner</h2></div><span class="wallet" id="charWallet">0</span></div>
+        <div class="grid" id="charGrid"></div>
+        <div id="charInfo"></div>
+        <div class="menu row"><button class="b" data-act="back">Back</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Level select -->
+  <section class="screen dim" id="s-levels" hidden>
+    <div class="panel wide">
+      <div class="row-between"><div><span class="eyebrow">Campaign</span><h2>Choose a world</h2></div><span class="prompt" id="starTotal"></span></div>
+      <div class="grid" id="levelGrid"></div>
+      <div class="menu row"><button class="b" data-act="back">Back</button></div>
+    </div>
+  </section>
+
+  <!-- Help -->
+  <section class="screen dim" id="s-help" hidden>
+    <div class="panel wide">
+      <div><span class="eyebrow">How to play</span><h2>Controls</h2></div>
+      <div class="tbl"><table class="ctl">
+        <tr><th>Action</th><th>Keyboard</th><th>Controller</th><th>Touch</th></tr>
+        <tr><td>Jump: tap for a hop, hold for a high jump</td><td><kbd>Space</kbd> <kbd>↑</kbd> <kbd>W</kbd></td><td><kbd>A</kbd> / <kbd>✕</kbd>, <kbd>D-pad ↑</kbd></td><td>Right side</td></tr>
+        <tr><td>Duck · fast-fall in the air</td><td><kbd>↓</kbd> <kbd>S</kbd> <kbd>Ctrl</kbd></td><td><kbd>B</kbd> / <kbd>○</kbd>, <kbd>X</kbd>, <kbd>D-pad ↓</kbd>, stick ↓</td><td>Hold left side</td></tr>
+        <tr><td>Ability (Tank's charge)</td><td><kbd>E</kbd> <kbd>Shift</kbd></td><td><kbd>Y</kbd> / <kbd>△</kbd>, <kbd>RB</kbd> / <kbd>R1</kbd></td><td>Ability button</td></tr>
+        <tr><td>Pause</td><td><kbd>Esc</kbd> <kbd>P</kbd></td><td><kbd>Start</kbd> / <kbd>Options</kbd></td><td>II button</td></tr>
+        <tr><td>Menus</td><td><kbd>Arrows</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd></td><td><kbd>D-pad</kbd>/stick, <kbd>A</kbd>, <kbd>B</kbd></td><td>Tap</td></tr>
+        <tr><td>Fullscreen</td><td><kbd>F11</kbd> / <kbd>F</kbd></td><td><kbd>Select</kbd></td><td></td></tr>
+      </table></div>
+      <p>Embers are saved between runs. Spend them on new characters, or to continue after a crash: 30 embers, doubling each time in the same run. A bubble shield absorbs one hit. A feather adds a double jump for 12 seconds.</p>
+      <div class="menu row"><button class="b" data-act="back">Back</button></div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section class="screen dim" id="s-settings" hidden>
+    <div class="panel">
+      <div><span class="eyebrow">Settings</span><h2>Options</h2></div>
+      <div class="menu">
+        <button class="b toggle" data-act="t-music">Music <span class="v" id="v-music"></span></button>
+        <button class="b toggle" data-act="t-sfx">Sound effects <span class="v" id="v-sfx"></span></button>
+        <button class="b toggle" data-act="t-quality">Graphics <span class="v" id="v-quality"></span></button>
+        <button class="b toggle" data-act="t-shake">Screen shake <span class="v" id="v-shake"></span></button>
+        <button class="b toggle" data-act="t-rumble">Controller rumble <span class="v" id="v-rumble"></span></button>
+        <button class="b toggle" data-act="t-full">Fullscreen <span class="v" id="v-full"></span></button>
+        <button class="b" data-act="reset">Reset progress <small id="resetHint"></small></button>
+      </div>
+      <div class="menu row"><button class="b" data-act="back">Back</button></div>
+    </div>
+  </section>
+
+  <!-- Pause -->
+  <section class="screen dim" id="s-pause" hidden>
+    <div class="panel">
+      <div><span class="eyebrow" id="pauseWhere">Paused</span><h2>Paused</h2></div>
+      <div class="menu">
+        <button class="b primary" data-act="resume">Resume</button>
+        <button class="b" data-act="restart">Restart</button>
+        <button class="b" data-act="settings">Settings</button>
+        <button class="b" data-act="menu">Main menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game over -->
+  <section class="screen dim" id="s-over" hidden>
+    <div class="panel">
+      <div><span class="eyebrow" id="overWhy">Hit a cactus</span><h2 id="overTitle">Run over</h2></div>
+      <div class="kv"><div><span class="k">Distance</span><b id="o-dist">0</b></div><div class="e"><span class="k">Embers</span><b id="o-shards">0</b></div><div><span class="k">Score</span><b id="o-score">0</b></div><div class="e"><span class="k">Wallet</span><b id="o-wallet">0</b></div></div>
+      <p id="overNote"></p>
+      <div class="menu row">
+        <button class="b primary ember" data-act="continue" id="contBtn">Continue <small id="contCost">30 embers</small></button>
+        <button class="b" data-act="restart">Retry</button>
+        <button class="b" data-act="menu">Main menu</button>
+        <button class="b" data-act="arcade">Quit game</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Level clear -->
+  <section class="screen dim" id="s-clear" hidden>
+    <div class="panel">
+      <div><span class="eyebrow" id="clearEy">World 1 cleared</span><h2 id="clearTitle">Ember Dunes</h2></div>
+      <div class="stars" id="clearStars"></div>
+      <div class="kv"><div class="e"><span class="k">Embers</span><b id="c-shards">0</b></div><div><span class="k">Time</span><b id="c-time">0</b></div><div><span class="k">Score</span><b id="c-score">0</b></div><div class="e"><span class="k">Wallet</span><b id="c-wallet">0</b></div></div>
+      <p id="clearNote"></p>
+      <div class="menu row">
+        <button class="b primary" data-act="next" id="nextBtn">Next world</button>
+        <button class="b" data-act="restart">Replay</button>
+        <button class="b" data-act="menu">Main menu</button>
+        <button class="b" data-act="arcade">Quit game</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="chip"></div>
+  <div id="rotate"><div style="display:flex;flex-direction:column;gap:10px;align-items:center"><h2>Turn your phone sideways</h2><p>Fossil Dash plays in landscape.</p></div></div>
+  <div id="nogl"><div style="display:flex;flex-direction:column;gap:10px;align-items:center"><h2>3D graphics are unavailable</h2><p>Fossil Dash needs WebGL. Turn on hardware acceleration in your browser settings, or update your graphics driver.</p></div></div>
+</div>
+<!--THREE--><script src="../node_modules/three/build/three.min.js"></script><!--/THREE-->
+<!--SCRIPTS-->
+<script src="core/three-kit.js"></script>
+<script src="core/models-data.js"></script>
+<script src="core/models.js"></script>
+<script src="core/stage.js"></script>
+<script src="core/chars3d.js"></script>
+<script src="core/arcade.js"></script>
+<script src="core/draw.js"></script>
+<script src="games/dash.js"></script>
+<script src="games/flappy.js"></script>
+<script src="games/rails.js"></script>
+<script src="games/jetpack.js"></script>
+<script src="games/blocks.js"></script>
+<script src="games/breaker.js"></script>
+<script src="games/pinball.js"></script>
+<script src="games/snake.js"></script>
+<script src="games/bounce.js"></script>
+<script src="games/pusher.js"></script>
+<script src="cloud-config.js"></script>
+<script src="core/cloud.js"></script>
+<script src="core/boot.js"></script>
+<!--/SCRIPTS-->
+</body>
+</html>
