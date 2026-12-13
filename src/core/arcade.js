@@ -476,7 +476,6 @@ const Arcade = (() => {
     },
     show() { this.paint(); UI.open('g-account'); },
   };
-  if (typeof Cloud !== 'undefined') Cloud.on(() => { Account.paint(); UI.paint && null; });
 
   /* ---------- hub ---------- */
   const Hub = {
@@ -517,6 +516,8 @@ const Arcade = (() => {
   function register(def) { games.push(def); byId[def.id] = def; }
   function boot() {
     resize(); Hub.build(); UI.prompts(); UI.touchLayer(); Account.paint();
+    // cloud.js loads after this file, so listen for sign-in changes once everything is loaded
+    if (typeof Cloud !== 'undefined') Cloud.on(() => Account.paint());
     if (window.fossil?.quit) $('hub-quit').hidden = false;
     state = 'hub'; UI.paint(); requestAnimationFrame(frame);
     // Native shells (Capacitor)

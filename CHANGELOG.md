@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2 — 2026-12-13
+
+- **Fixed:** the Sign in screen now shows when you're signed in (and any sign-in error) straight away, instead of only after reopening it
+
 ## 2.0.1 — 2026-12-13
 
 - **Cloud save is on:** tap **Sign in → Continue with Google** to keep your progress on every device (website, Android, Windows and Linux)
