@@ -18,15 +18,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.2/FossilArcade-Android-2.0.2.apk"><img src="assets/download-android-button.svg" width="340" alt="Download Fossil Arcade for Android"></a>
+  <a href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.1/FossilArcade-Android-2.0.1.apk"><img src="assets/download-android-button.svg" width="340" alt="Download Fossil Arcade for Android"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.2/FossilArcade-Windows-2.0.2-portable.exe"><img src="assets/download-windows-button.svg" width="340" alt="Download Fossil Arcade for Windows"></a>
+  <a href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.1/FossilArcade-Windows-2.0.1-portable.exe"><img src="assets/download-windows-button.svg" width="340" alt="Download Fossil Arcade for Windows"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.2/FossilArcade-Linux-2.0.2.AppImage"><img src="assets/download-linux-button.svg" width="340" alt="Download Fossil Arcade for Linux"></a>
+  <a href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.1/FossilArcade-Linux-2.0.1.AppImage"><img src="assets/download-linux-button.svg" width="340" alt="Download Fossil Arcade for Linux"></a>
 </p>
 
 <p align="center">
@@ -145,11 +145,11 @@ Each game shows its own controls under **Pause → Controls**. In Fossil Dash, h
 
 ## Install
 
-**Android:** [download the APK](https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.2/FossilArcade-Android-2.0.2.apk) on your phone and open it. Android asks once to allow **Install unknown apps** for your browser or file manager: allow it, go back and tap **Install**. If Play Protect says it hasn't seen the app, tap **More details → Install anyway**. Android 6.0 or newer; one APK works on every phone.
+**Android:** [download the APK](https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.1/FossilArcade-Android-2.0.1.apk) on your phone and open it. Android asks once to allow **Install unknown apps** for your browser or file manager: allow it, go back and tap **Install**. If Play Protect says it hasn't seen the app, tap **More details → Install anyway**. Android 6.0 or newer; one APK works on every phone.
 
-**Windows:** [download the portable exe](https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.2/FossilArcade-Windows-2.0.2-portable.exe) and run it. Nothing is installed. SmartScreen may warn about an unknown publisher: choose **More info → Run anyway**. Windows 10 or 11, 64-bit.
+**Windows:** [download the portable exe](https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.1/FossilArcade-Windows-2.0.1-portable.exe) and run it. Nothing is installed. SmartScreen may warn about an unknown publisher: choose **More info → Run anyway**. Windows 10 or 11, 64-bit.
 
-**Linux:** [download the AppImage](https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.2/FossilArcade-Linux-2.0.2.AppImage), make it executable (`chmod +x FossilArcade-Linux-2.0.2.AppImage`) and run it. 64-bit.
+**Linux:** [download the AppImage](https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.1/FossilArcade-Linux-2.0.1.AppImage), make it executable (`chmod +x FossilArcade-Linux-2.0.1.AppImage`) and run it. 64-bit.
 
 **Browser:** [play it on the website](https://ilukezippo.github.io/Fossil-Dash/play/). Progress is kept in that browser.
 
