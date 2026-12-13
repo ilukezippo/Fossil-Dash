@@ -1,12 +1,10 @@
-/* Cloud save: paste your Firebase web app config here to turn on Google / Facebook sign-in.
-   Firebase console → Project settings → Your apps → Web app → "Config". See README → Cloud save.
-   Leave it as null to keep progress on this device only. */
-window.FOSSIL_FIREBASE = null;
-/* Example:
-window.FOSSIL_FIREBASE = {
-  apiKey: "AIza...",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project",
-  appId: "1:123:web:abc",
+const firebaseConfig = {
+  apiKey: "AIzaSyCUtuzrVWnaTOmJkjRCfLAavG9nXWxi7sM",
+  authDomain: "fossil-arcade.firebaseapp.com",
+  projectId: "fossil-arcade",
+  storageBucket: "fossil-arcade.firebasestorage.app",
+  messagingSenderId: "770145197414",
+  appId: "1:770145197414:web:2da5ce206d9dd7eab4fca7"
 };
-*/
+// Cloud save (Google / Facebook sign-in) uses this project. The web API key is public by design; access is limited by Firestore rules.
+window.FOSSIL_FIREBASE = firebaseConfig;
