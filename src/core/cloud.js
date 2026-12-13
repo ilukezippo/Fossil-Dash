@@ -1,5 +1,6 @@
 /* Cloud save: sign in with Google or Facebook (Firebase Auth) and keep every game's progress in Firestore.
-   Desktop (Electron) uses popup sign-in; Android/iOS use the native @capacitor-firebase/authentication plugin. */
+   Web and desktop (Electron) use Firebase's popup sign-in. Android uses the phone's own Google account picker
+   (@capgo/capacitor-social-login) and hands the token to Firebase, because Google blocks sign-in pages inside apps. */
 const Cloud = (() => {
   const SDK = 'https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
   const DASH_KEY = 'fossildash.v1';
@@ -7,6 +8,15 @@ const Cloud = (() => {
   const cfg = () => window.FOSSIL_FIREBASE || null;
   const hosted = () => /claude\.ai|claudeusercontent/.test(location.hostname);
   const available = () => !!cfg() && !hosted();
+  // which sign-in buttons to show (set in cloud-config.js); Google by default
+  const providers = () => window.FOSSIL_PROVIDERS || ['google'];
+  const nativeApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  let socialReady = null;
+  function social() {
+    const S = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SocialLogin; if (!S) return null;
+    if (!socialReady) socialReady = S.initialize({ google: { webClientId: window.FOSSIL_GOOGLE_WEB_CLIENT_ID }, ...(window.FOSSIL_FACEBOOK_APP_ID ? { facebook: { appId: window.FOSSIL_FACEBOOK_APP_ID, clientToken: window.FOSSIL_FACEBOOK_CLIENT_TOKEN } } : {}) });
+    return socialReady.then(() => S);
+  }
   const emit = () => listeners.forEach(f => f());
   const loadScript = src => new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => bad(new Error('Could not load ' + src)); document.head.appendChild(s); });
   async function init() {
@@ -20,10 +30,12 @@ const Cloud = (() => {
   async function signIn(provider) {
     busy = true; status = 'Signing in…'; emit();
     try {
-      await init(); const native = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins.FirebaseAuthentication;
-      if (native) {
-        const r = provider === 'google' ? await native.signInWithGoogle() : await native.signInWithFacebook();
-        const cred = provider === 'google' ? firebase.auth.GoogleAuthProvider.credential(r.credential.idToken) : firebase.auth.FacebookAuthProvider.credential(r.credential.accessToken);
+      await init(); const S = nativeApp() ? await social() : null;
+      if (S) {
+        const r = await S.login({ provider, options: provider === 'google' ? { scopes: ['email', 'profile'], filterByAuthorizedAccounts: false } : { permissions: ['email', 'public_profile'] } });
+        const res = r.result || {};
+        const cred = provider === 'google' ? firebase.auth.GoogleAuthProvider.credential(res.idToken)
+          : firebase.auth.FacebookAuthProvider.credential((res.accessToken && res.accessToken.token) || res.accessToken);
         await fb.auth.signInWithCredential(cred);
       } else {
         const P = provider === 'google' ? new firebase.auth.GoogleAuthProvider() : new firebase.auth.FacebookAuthProvider();
@@ -31,7 +43,7 @@ const Cloud = (() => {
         catch (e) { if (/popup|operation-not-supported/.test(e.code || '')) await fb.auth.signInWithRedirect(P); else throw e; }
       }
       status = 'Signed in. Progress syncs automatically.';
-    } catch (e) { status = 'Sign-in failed: ' + (e.message || e); }
+    } catch (e) { status = /cancel/i.test(String(e.message || e)) ? 'Sign-in cancelled.' : 'Sign-in failed: ' + (e.message || e); }
     busy = false; emit();
   }
   async function signOut() { if (fb) await fb.auth.signOut(); user = null; status = 'Signed out. Progress stays on this device.'; emit(); }
@@ -66,5 +78,5 @@ const Cloud = (() => {
   function touch() { if (!user) return; clearTimeout(pushTimer); pushTimer = setTimeout(() => push().catch(() => {}), 2500); }
   // resume an existing session silently
   if (available()) setTimeout(() => init().catch(() => {}), 1500);
-  return { available, hosted, signIn, signOut, sync: () => pull(), touch, on: f => listeners.push(f), get user() { return user; }, get status() { return status; }, get busy() { return busy; } };
+  return { available, hosted, providers, signIn, signOut, sync: () => pull(), touch, on: f => listeners.push(f), get user() { return user; }, get status() { return status; }, get busy() { return busy; } };
 })();

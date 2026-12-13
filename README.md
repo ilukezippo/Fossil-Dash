@@ -18,15 +18,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.0/FossilArcade-Android-2.0.0.apk"><img src="assets/download-android-button.svg" width="340" alt="Download Fossil Arcade for Android"></a>
+  <a href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.1/FossilArcade-Android-2.0.1.apk"><img src="assets/download-android-button.svg" width="340" alt="Download Fossil Arcade for Android"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.0/FossilArcade-Windows-2.0.0-portable.exe"><img src="assets/download-windows-button.svg" width="340" alt="Download Fossil Arcade for Windows"></a>
+  <a href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.1/FossilArcade-Windows-2.0.1-portable.exe"><img src="assets/download-windows-button.svg" width="340" alt="Download Fossil Arcade for Windows"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.0/FossilArcade-Linux-2.0.0.AppImage"><img src="assets/download-linux-button.svg" width="340" alt="Download Fossil Arcade for Linux"></a>
+  <a href="https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.1/FossilArcade-Linux-2.0.1.AppImage"><img src="assets/download-linux-button.svg" width="340" alt="Download Fossil Arcade for Linux"></a>
 </p>
 
 <p align="center">
@@ -140,16 +140,16 @@ Each game shows its own controls under **Pause → Controls**. In Fossil Dash, h
 - **Animated 3D characters** that move like in Unity or Unreal: idle, walk, run, jump, fall, push, fly, glide and turn in every direction
 - **Fossil Blocks music** that changes every level: Korobeiniki, Minuet in G, In the Hall of the Mountain King and Ode to Joy
 - **Touch, keyboard and controller** with rumble; prompts switch to whatever you used last
-- **Cloud save (optional):** sign in with Google or Facebook to keep your progress on every device ([setup](#cloud-save))
+- **Cloud save (optional):** sign in with Google to keep your progress on every device
 - **Works offline.** No ads, no tracking. See the [privacy policy](PRIVACY.md)
 
 ## Install
 
-**Android:** [download the APK](https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.0/FossilArcade-Android-2.0.0.apk) on your phone and open it. Android asks once to allow **Install unknown apps** for your browser or file manager: allow it, go back and tap **Install**. If Play Protect says it hasn't seen the app, tap **More details → Install anyway**. Android 6.0 or newer; one APK works on every phone.
+**Android:** [download the APK](https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.1/FossilArcade-Android-2.0.1.apk) on your phone and open it. Android asks once to allow **Install unknown apps** for your browser or file manager: allow it, go back and tap **Install**. If Play Protect says it hasn't seen the app, tap **More details → Install anyway**. Android 6.0 or newer; one APK works on every phone.
 
-**Windows:** [download the portable exe](https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.0/FossilArcade-Windows-2.0.0-portable.exe) and run it. Nothing is installed. SmartScreen may warn about an unknown publisher: choose **More info → Run anyway**. Windows 10 or 11, 64-bit.
+**Windows:** [download the portable exe](https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.1/FossilArcade-Windows-2.0.1-portable.exe) and run it. Nothing is installed. SmartScreen may warn about an unknown publisher: choose **More info → Run anyway**. Windows 10 or 11, 64-bit.
 
-**Linux:** [download the AppImage](https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.0/FossilArcade-Linux-2.0.0.AppImage), make it executable (`chmod +x FossilArcade-Linux-2.0.0.AppImage`) and run it. 64-bit.
+**Linux:** [download the AppImage](https://github.com/ilukezippo/Fossil-Dash/releases/download/v2.0.1/FossilArcade-Linux-2.0.1.AppImage), make it executable (`chmod +x FossilArcade-Linux-2.0.1.AppImage`) and run it. 64-bit.
 
 **Browser:** [play it on the website](https://ilukezippo.github.io/Fossil-Dash/play/). Progress is kept in that browser.
 
@@ -192,10 +192,10 @@ To replace a character, drop a new `.glb` into `src/models/` with the same file 
 
 ### Cloud save
 
-Progress is always saved on the device. To let players sync it, create a free Firebase project:
+Progress is always saved on the device. Signing in with Google syncs it through the `fossil-arcade` Firebase project (keys in `src/cloud-config.js`). To use your own project instead:
 
 1. At [console.firebase.google.com](https://console.firebase.google.com) add a **Web app** and paste its config into `src/cloud-config.js`.
-2. **Authentication → Sign-in method:** turn on **Google**, and **Facebook** with the App ID and secret from a [Facebook developer app](https://developers.facebook.com).
+2. **Authentication → Sign-in method:** turn on **Google**.
 3. **Authentication → Settings → Authorized domains:** `localhost` (the desktop app) is there already; add `ilukezippo.github.io` for the website.
 4. **Firestore Database:** create it with these rules:
    ```
@@ -206,7 +206,8 @@ Progress is always saved on the device. To let players sync it, create a free Fi
      }
    }
    ```
-5. **Android:** `npm i @capacitor-firebase/authentication`, add `google-services.json` from Firebase, then `npm run android:apk`.
+5. **Android:** add an Android app in Firebase with your package name and your signing key's SHA-1, copy the **Web client ID** (Authentication → Google → Web SDK configuration) into `FOSSIL_GOOGLE_WEB_CLIENT_ID`, then `npm run android:apk`. Sign-in uses the phone's Google accounts through `@capgo/capacitor-social-login`.
+6. **Facebook:** turn it on in Firebase with a Meta developer app's ID and secret, then add `'facebook'` to `FOSSIL_PROVIDERS` (and for Android, `FOSSIL_FACEBOOK_APP_ID` / `FOSSIL_FACEBOOK_CLIENT_TOKEN`, plus `facebook: true` in `capacitor.config.json`).
 
 When you sign in on a new device, the cloud and local saves are merged: best scores, stars and unlocked levels keep the higher value.
 
@@ -215,7 +216,7 @@ When you sign in on a new device, the cloud and local saves are merged: best sco
 - Every game is drawn with [three.js](https://threejs.org) on one shared WebGL canvas; the menus are HTML on top.
 - The characters are low-poly `.glb` models made of parts on pivots. Animation is done in code: layered poses (idle, run, air, push, fly, glide, jetpack, knocked out) are blended with smoothed weights, then secondary motion (springy tails, head tracking, banking, landing squash, breathing, blinking) is added on top.
 - Music is played by a tiny built-in sequencer, so there are no audio files.
-- The desktop app serves the game from `http://localhost:47615` inside the app, so Google and Facebook sign-in work. The Android app is a [Capacitor](https://capacitorjs.com) shell, fullscreen with the screen kept on.
+- The desktop app serves the game from `http://localhost:47615` inside the app, so Google sign-in works. The Android app is a [Capacitor](https://capacitorjs.com) shell, fullscreen with the screen kept on.
 
 ## Privacy
 

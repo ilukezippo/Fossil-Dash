@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 — 2026-12-13
+
+- **Cloud save is on:** tap **Sign in → Continue with Google** to keep your progress on every device (website, Android, Windows and Linux)
+- **Android:** signs in with the Google accounts already on your phone, no web page needed
+- Facebook sign-in is not available yet
+
 ## 2.0.0 — 2026-12-11
 
 Fossil Dash grows into **Fossil Arcade**: ten games in one app.

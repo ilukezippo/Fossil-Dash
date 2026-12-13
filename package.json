@@ -1,7 +1,7 @@
 {
   "name": "fossil-arcade",
   "productName": "Fossil Arcade",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Ten arcade games in 3D with animated dinosaurs, for Android, Windows, Linux and the web.",
   "author": "ilukezippo",
   "license": "MIT",
@@ -20,6 +20,7 @@
     "@capacitor/app": "^7.1.2",
     "@capacitor/core": "^7.0.0",
     "@capacitor/status-bar": "^7.0.6",
+    "@capgo/capacitor-social-login": "^7.20.0",
     "three": "0.158.0"
   },
   "devDependencies": {
@@ -31,10 +32,27 @@
     "appId": "com.ilukezippo.fossilarcade",
     "productName": "Fossil Arcade",
     "artifactName": "FossilArcade-${os}-${version}.${ext}",
-    "directories": { "output": "release", "buildResources": "build" },
-    "files": ["electron/**", "www/**", "package.json"],
-    "win": { "target": "portable", "icon": "build/icon.png" },
-    "portable": { "artifactName": "FossilArcade-Windows-${version}-portable.exe" },
-    "linux": { "target": "AppImage", "icon": "build/icon.png", "category": "Game", "artifactName": "FossilArcade-Linux-${version}.AppImage" }
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "www/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "FossilArcade-Windows-${version}-portable.exe"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png",
+      "category": "Game",
+      "artifactName": "FossilArcade-Linux-${version}.AppImage"
+    }
   }
 }

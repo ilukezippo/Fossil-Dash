@@ -471,7 +471,7 @@ const Arcade = (() => {
       if (typeof Cloud === 'undefined') return; const u = Cloud.user, av = Cloud.available();
       $('ac-status').textContent = !av ? (Cloud.hosted() ? 'Cloud save works in the desktop and mobile apps. This web preview keeps progress in this browser.' : 'Cloud save is not set up in this build yet. Add your Firebase keys to src/cloud-config.js (see the README).')
         : u ? `Signed in as ${u.displayName || u.email || 'player'}. ${Cloud.status || 'Progress syncs automatically.'}` : (Cloud.status || 'Sign in to keep your progress on every device.');
-      $('ac-google').hidden = $('ac-facebook').hidden = !av || !!u; $('ac-signout').hidden = $('ac-sync').hidden = !u;
+      $('ac-google').hidden = !av || !!u || !Cloud.providers().includes('google'); $('ac-facebook').hidden = !av || !!u || !Cloud.providers().includes('facebook'); $('ac-signout').hidden = $('ac-sync').hidden = !u;
       $('hub-account').innerHTML = u ? `${(u.displayName || 'Signed in').split(' ')[0]} <small>Synced</small>` : 'Sign in';
     },
     show() { this.paint(); UI.open('g-account'); },
