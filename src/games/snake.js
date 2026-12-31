@@ -62,7 +62,7 @@
       function place() { let x, y; do { x = Math.floor(Math.random() * GW); y = Math.floor(Math.random() * GH); } while (occ(x, y) || (bug && bug.x === x && bug.y === y)); food = [x, y]; }
       function spawnStar() { let x, y; do { x = Math.floor(Math.random() * GW); y = Math.floor(Math.random() * GH); } while (occ(x, y) || (food[0] === x && food[1] === y)); bug = { x, y, t: 6 }; api.sfx('warn'); }
       const interval = () => Math.max(0.065, 0.16 - level * 0.009);
-      function burst(x, y, col) { for (let i = 0; i < 12; i++) { const q = parts3[pIdx++ % parts3.length]; q.l = 0.5; q.m.position.set(x + 0.5, -(y + 0.5), 0.5); q.vx = (Math.random() - 0.5) * 8; q.vy = (Math.random() - 0.5) * 8; q.vz = 4 + Math.random() * 4; q.m.material = MG(col, 2); q.m.visible = true; } }
+      function burst(x, y, col) { if (typeof sparks !== 'undefined') sparks.burst(new THREE.Vector3(x + 0.5, -(y + 0.5), 0.4), 40, { color: col, vel: [[-3, -3, 1], [3, 3, 6]] }); for (let i = 0; i < 12; i++) { const q = parts3[pIdx++ % parts3.length]; q.l = 0.5; q.m.position.set(x + 0.5, -(y + 0.5), 0.5); q.vx = (Math.random() - 0.5) * 8; q.vy = (Math.random() - 0.5) * 8; q.vz = 4 + Math.random() * 4; q.m.material = MG(col, 2); q.m.visible = true; } }
       function step() {
         prev = snake.map(s => s.slice());
         if (queue.length) dir = queue.shift();
@@ -84,6 +84,13 @@
       const board = new THREE.Mesh(new THREE.BoxGeometry(GW, GH, 0.3), [M('#0c1220'), M('#0c1220'), M('#0c1220'), M('#0c1220'), new THREE.MeshStandardMaterial({ map: boardTex, roughness: 0.8 }), M('#0c1220')]);
       board.position.set(GW / 2, -GH / 2, -0.15); board.receiveShadow = true; scene.add(board);
       const edge = MG('#3cffc0', 2); for (const [x, y, w, h] of [[GW / 2, 0.1, GW + 0.4, 0.2], [GW / 2, -GH - 0.1, GW + 0.4, 0.2], [-0.1, -GH / 2, 0.2, GH + 0.4], [GW + 0.1, -GH / 2, 0.2, GH + 0.4]]) part(scene, G.box, edge, [x, y, 0.15], [w, h, 0.3], [0, 0, 0], false);
+      // effects: a neon valley far below the board, a glossy board, fireflies and light shafts
+      FX.backdrop(scene, { cx: GW / 2, cy: -GH / 2, w: GW * 5, h: GH * 5, holeW: GW, holeH: GH, z: -9, height: 8, seed: 4, ridge: 0.7, roughness: 0.55,
+        colors: { low: '#0a0e28', mid: '#141c44', high: '#23356e', peak: '#3cffc0', cliff: '#0c1430' }, colorMax: 6 });
+      const mirror = FX.mirror(GW, GH, { strength: 0.6, blur: 0.25, base: 0.18 }); mirror.position.set(GW / 2, -GH / 2, 0.004); scene.add(mirror);
+      FX.particles(scene, { preset: 'fireflies', up: 'z', box: [GW / 2, -GH / 2, 1.6, GW + 4, GH + 4, 3], count: 110, color: ['#5cffc0', '#3cffc0', '#7ee0ff'] });
+      const sparks = FX.particles(scene, { preset: 'sparks', up: 'z', ground: 0.05, count: 260 });
+      st3.fx = { sun: new THREE.Vector3(GW / 2, 6, -30), rays: 0.45, rayColor: '#7affd8', bloom: 0.9, threshold: 0.75 };
       const NB = 900; const body = new THREE.InstancedMesh(G.sph, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.35, emissive: '#0a3a2a', emissiveIntensity: 0.6 }), NB); body.castShadow = true; body.frustumCulled = false; scene.add(body);
       for (let i = 0; i < NB; i++) body.setColorAt(i, new THREE.Color('#5cffc0'));
       const head = new THREE.Group(); scene.add(head);

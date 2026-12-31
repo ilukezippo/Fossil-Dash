@@ -102,7 +102,7 @@
           if (s.oneway && !(b.vy > 0 && b.y < Math.max(s.a[1], s.b[1]) && b.x > 430)) continue;
           if (segHit(b, s.a[0], s.a[1], s.b[0], s.b[1], 2, s.e, s.kick)) { if (s.sling) { st.sling[s.sling] = 0.15; add(10); api.sfx('bumper'); } }
         }
-        BUMPERS.forEach((bp, i) => { if (circHit(b, bp.x, bp.y, bp.r, 0.6, 420)) { st.bump[i] = 0.15; add(100); api.sfx('bumper'); api.rumble(0.1, 0.3, 40); } });
+        BUMPERS.forEach((bp, i) => { if (circHit(b, bp.x, bp.y, bp.r, 0.6, 420)) { st.bump[i] = 0.15; add(100); api.sfx('bumper'); if (sparks) sparks.burst(new THREE.Vector3(b.x / 40, -b.y / 40, 0.5), 26, { color: '#ffcf3f', vel: [[-3, -3, 1], [3, 3, 5]] }); api.rumble(0.1, 0.3, 40); } });
         for (const p of POSTS) circHit(b, p.x, p.y, p.r, 0.5, 0);
         for (const [k, P, sign] of [['L', LP, 1], ['R', RP, -1]]) {
           const f = fl[k], tip = [P[0] + Math.cos(f.a) * FL, P[1] + Math.sin(f.a) * FL];
@@ -124,6 +124,13 @@
       const artTex = new THREE.CanvasTexture(artCanvas); artTex.colorSpace = THREE.SRGBColorSpace; artTex.anisotropy = 8;
       const floor = new THREE.Mesh(new THREE.PlaneGeometry(LW / U, LH / U), new THREE.MeshStandardMaterial({ map: artTex, transparent: true, roughness: 0.5, metalness: 0.1 }));
       floor.position.set(LW / 2 / U, -LH / 2 / U, 0); floor.receiveShadow = true; scene.add(floor);
+      // effects: glass reflections over the playfield, star dust, light shafts from the top and sparks from bumpers
+      const mirror = FX.mirror(LW / U, LH / U, { strength: 0.32, blur: 0.15, base: 0.12 }); mirror.position.set(LW / 2 / U, -LH / 2 / U, 0.005); scene.add(mirror);
+      FX.backdrop(scene, { cx: LW / 2 / U, cy: -LH / 2 / U, w: LW / U * 5, h: LH / U * 3, holeW: LW / U + 1.2, holeH: LH / U + 1, z: -6, height: 6, seed: 31, ridge: 0.7,
+        colors: { low: '#0a0614', mid: '#1c0e30', high: '#3a1a5a', peak: '#ff8ad8', cliff: '#140a20' }, colorMax: 5 });
+      FX.particles(scene, { preset: 'dust', up: 'z', box: [LW / 2 / U, -LH / 2 / U, 2, LW / U, LH / U, 4], count: 120, color: ['#d8c8ff', '#ffd8f4', '#a8e4ff'] });
+      var sparks = FX.particles(scene, { preset: 'sparks', up: 'z', ground: 0.05, count: 300 });
+      st3.fx = { sun: new THREE.Vector3(LW / 2 / U, 2, -20), rays: 0.4, rayColor: '#e8c8ff', bloom: 0.95, threshold: 0.75 };
       const cab = part(scene, GEO.box, M('#1a0f2a', { flatShading: false }), [LW / 2 / U, -LH / 2 / U, -0.3], [LW / U + 1.2, LH / U + 1, 0.5], [0, 0, 0], false); cab.receiveShadow = true;
       const neon = MG('#7ee0ff', 1.3), pink = MG('#ff8ad8', 1.6);
       for (const sg of SEGS) { const [ax, ay] = sg.a, [bx, by] = sg.b, len = Math.hypot(bx - ax, by - ay) / U; if (len < 0.01) continue;

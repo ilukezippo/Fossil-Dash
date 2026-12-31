@@ -66,6 +66,14 @@
         g.position.set(i * 8, 6.8, -2.8); scene.add(g); scrollers.push({ o: g, f: 0.6, span: 80 }); }
       for (let i = 0; i < 8; i++) { const g = new THREE.Group(); part(g, G.box, MG('#fff2c0', 2), [0, 0, 0], [1.2, 0.15, 0.6], [0, 0, 0], false);
         const beam = part(g, G.cone, ADD('#fff2c8', 0.06), [0, -4.8, 0], [2.6, 9.6, 1.2], [0, 0, 0], false); g.position.set(i * 10, 11.85, 0.8); scene.add(g); scrollers.push({ o: g, f: 1, span: 80 }); }
+      // effects: polished floor, volumetric lamp shafts, embers off the lava windows, dust, exhaust sparks
+      const floorMirror = FX.mirror(120, 7, { strength: 0.5, blur: 0.25, base: 0.12 }); floorMirror.rotation.x = -Math.PI / 2; floorMirror.position.set(20, 1.76, 0); scene.add(floorMirror);
+      for (const s of scrollers) if (s.f === 1) { FX.lightShaft(s.o, { height: 10, top: 0.45, bottom: 2.8, color: '#fff0c8', intensity: 0.28 }); s.o.children[1].visible = false; }
+      const follow = new THREE.Group(); scene.add(follow);
+      FX.particles(follow, { preset: 'embers', box: [6, 5, -2.4, 50, 3, 0.6], count: 140, vel: [[-0.6, 0.4, 0], [0.2, 1.4, 0.3]] });
+      FX.particles(follow, { preset: 'dust', box: [6, 7, 0, 50, 10, 6], count: 120 });
+      const exhaust = FX.particles(scene, { preset: 'sparks', ground: 1.76, count: 360, color: ['#ffffff', '#9ff4ff', '#4ad8ff'] }); const _ev = new THREE.Vector3();
+      st3.fx = { sun: new THREE.Vector3(26, 13, -2), rays: 0.35, rayColor: '#ffe8c8', bloom: 0.75, threshold: 0.85 };
       // hero
       const hero = Models.create('jax', { height: 1.9, yaw: -0.35 }); scene.add(hero.root);
       // exhaust glows ride on the torso so they follow every lean and wobble
@@ -110,7 +118,7 @@
             p.vy += (thrust ? -2300 : 1500) * dt; p.vy = Math.max(-520, Math.min(700, p.vy)); p.y += p.vy * dt;
             if (p.y > FLOOR - 1) { p.y = FLOOR - 1; p.vy = 0; p.ground = true; } else p.ground = false;
             if (p.y < CEIL + PR * 2 + 4) { p.y = CEIL + PR * 2 + 4; p.vy = Math.max(0, p.vy); }
-            if (thrust) { for (let i = 0; i < 2; i++) { const m = new THREE.Mesh(G.sph, ADD(Math.random() < 0.5 ? '#9ff4ff' : '#ffffff', 0.8)); m.scale.setScalar(0.12); scene.add(m);
+            if (thrust) { hero.joints.torso.localToWorld(_ev.set(-0.3, -0.5, 0)); exhaust.burst(_ev, 3, { vel: [[-4, -6, -1], [-1, -2, 1]] }); for (let i = 0; i < 2; i++) { const m = new THREE.Mesh(G.sph, ADD(Math.random() < 0.5 ? '#9ff4ff' : '#ffffff', 0.8)); m.scale.setScalar(0.12); scene.add(m);
               parts3.push({ m, x: wx(PX - 12), y: wy(p.y - 18), vx: -2 - Math.random() * 2, vy: -6 - Math.random() * 4, l: 0.3 }); } if (Math.random() < 0.15) api.sfx('whoosh'); }
             nextObs -= mv; if (nextObs <= 0) { spawnZap(); nextObs = 260 + Math.random() * 260 - Math.min(120, dist / 100); }
             nextCoin -= mv; if (nextCoin <= 0) { spawnCoins(); nextCoin = 500 + Math.random() * 400; }
@@ -133,6 +141,7 @@
             deadT += dt; p.vy += 1500 * dt; p.y = Math.min(FLOOR - 1, p.y + p.vy * dt); mv = speed * dt * Math.max(0, 1 - deadT); scroll += mv;
             if (deadT > 1.3) { st = 'done'; const m = Math.floor(dist / 30); api.gameOver({ score: m + coins * 5, reason: 'Crashed', title: 'Jetpack Jax', stats: [['Distance', m + ' m'], ['Coins', coins]] }); }
           }
+          follow.position.x = st3.target.x - 20; st3.fx.sun.x = st3.target.x + 6;
           for (const s of scrollers) { s.o.position.x -= mv / U * s.f; if (s.o.position.x < st3.target.x - 30) s.o.position.x += s.span; }
           wallTex.offset.x = (scroll / U * 0.6 / 120 * 12) % 1; stripeTex.offset.x = (scroll / U / 120 * 30) % 1;
           for (const q of parts3) { q.x += q.vx * dt; q.y += q.vy * dt; q.l -= dt; q.m.position.set(q.x, q.y, 0.2); q.m.material.opacity = Math.max(0, q.l / 0.3); }

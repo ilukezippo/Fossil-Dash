@@ -1,17 +1,20 @@
-**Cloud save is on.** Tap **Sign in → Continue with Google** on the main menu to keep your progress on every device.
+**Big graphics upgrade for all ten games.**
 
 ### Downloads
 | Device | File |
 |---|---|
-| **Android** 6.0+ (one APK for every phone) | `FossilArcade-Android-2.0.2.apk` |
-| **Windows** 10/11, 64-bit (portable, nothing to install) | `FossilArcade-Windows-2.0.2-portable.exe` |
-| **Linux** 64-bit | `FossilArcade-Linux-2.0.2.AppImage` |
+| **Android** 6.0+ (one APK for every phone) | `FossilArcade-Android-2.1.0.apk` |
+| **Windows** 10/11, 64-bit (portable, nothing to install) | `FossilArcade-Windows-2.1.0-portable.exe` |
+| **Linux** 64-bit | `FossilArcade-Linux-2.1.0.AppImage` |
 | **Browser** | [Play on the website](https://ilukezippo.github.io/Fossil-Dash/play/) |
 
 ### What's new
-- **Fixed:** the Sign in screen updates as soon as you sign in.
-- **Cloud save with Google:** best scores, stars, unlocked worlds and runners sync between the website, Android, Windows and Linux. Signing in on a new device merges both saves and keeps the higher values.
-- **Android:** signs in with the Google accounts already on your phone, no web page needed.
-- Facebook sign-in is not available yet.
+- **Procedural terrain:** generated mountains, canyons and landscapes behind every game, different for each Fossil Dash world and Fossil Blocks theme.
+- **Reflections:** lakes, polished floors, glossy game boards, wet sand and ice.
+- **Volumetric lighting:** god rays, light shafts and bloom.
+- **Particles:** dust, snow, embers, ash, fireflies, mist, bubbles and sparks.
+- **More detailed models** and **realistic (PBR) materials**.
+- **Graphics setting (Low / High / Ultra)** in Settings, chosen automatically: phones get High, PCs get Ultra, older devices get Low.
+- **Fixed:** the Sign in screen updates as soon as you sign in (from 2.0.2).
 
-Installs over 2.0.0 and 2.0.1 on Android without losing progress.
+Installs over earlier versions on Android without losing progress.

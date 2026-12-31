@@ -19,17 +19,29 @@ const Stage = (() => {
   function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
   function make(opts = {}) {
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(opts.fov || 40, 1, 0.1, opts.far || 600);
+    let skyStops = opts.sky || null;
     if (opts.sky) scene.background = gradientTex(opts.sky);
     if (opts.fog) scene.fog = new THREE.Fog(opts.fog[0], opts.fog[1], opts.fog[2]);
     const st = {
       scene, camera, target: new THREE.Vector3(),
-      setSky(stops) { if (scene.background && scene.background._canvas) { const c = scene.background._canvas, x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, c.height);
+      // per-game look for the effects pass: { sun: Vector3|light, rays, rayColor, bloom, threshold, density }
+      fx: {},
+      setSky(stops) { skyStops = stops; if (st.sun) st.env(); if (scene.background && scene.background._canvas) { const c = scene.background._canvas, x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, c.height);
         stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s)); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height); scene.background.needsUpdate = true; } else scene.background = gradientTex(stops); },
       lights(o = {}) {
         const hemi = new THREE.HemisphereLight(o.sky || '#ffffff', o.ground || '#444455', o.hemi ?? 1.1); scene.add(hemi);
         const sun = new THREE.DirectionalLight(o.sun || '#ffffff', o.sunI ?? 2.2); sun.position.set(...(o.sunPos || [-5, 12, 10]));
         if (o.shadow) { sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); const b = o.shadow; Object.assign(sun.shadow.camera, { left: -b, right: b, top: b, bottom: -b, near: 0.5, far: 80 }); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.02; }
-        scene.add(sun, sun.target); st.hemi = hemi; st.sun = sun; return st;
+        if (o.shadow) { const s = Quality.level === 'ultra' ? 2048 : Quality.level === 'high' ? 1536 : 1024; sun.shadow.mapSize.set(s, s); }
+        scene.add(sun, sun.target); st.hemi = hemi; st.sun = sun; st.env(); return st;
+      },
+      // PBR sky lighting: an environment map from the sky colours; the hemisphere fill is lowered to match
+      env(o = {}) {
+        if (Quality.level === 'low') return;
+        const stops = skyStops ? [skyStops[0], skyStops[Math.floor(skyStops.length / 2)], skyStops[skyStops.length - 1]] : null;
+        const dir = st.sun ? st.sun.position.clone().sub(st.sun.target.position) : undefined;
+        FX.environment(R(), scene, { stops: o.stops || (stops && [stops[0], stops[1], o.ground || (st.hemi ? '#' + st.hemi.groundColor.getHexString() : stops[2])]), sunDir: dir, sunColor: st.sun ? '#' + st.sun.color.getHexString() : undefined });
+        if (st.hemi && !st._hemiScaled) { st.hemi.intensity *= 0.55; st._hemiScaled = true; }
       },
       // Frame a world rectangle (centre cx, cy on the z = 0 plane; size w × h) under the HUD.
       // tilt > 0 lowers the camera so the far (top) edge recedes, like looking along a table.
@@ -43,9 +55,10 @@ const Stage = (() => {
         st.dist = d;
       },
       render(view) {
-        const r = R(), dpr = Math.min(devicePixelRatio || 1, 2);
+        const r = R(), dpr = Math.min(devicePixelRatio || 1, Quality.P.dpr);
         if (r._w !== view.w || r._h !== view.h || r._dpr !== dpr) { r._w = view.w; r._h = view.h; r._dpr = dpr; r.setPixelRatio(dpr); r.setSize(view.w, view.h, false); }
-        camera.aspect = view.w / view.h; camera.updateProjectionMatrix(); owner = st; r.render(scene, camera);
+        camera.aspect = view.w / view.h; camera.updateProjectionMatrix(); owner = st;
+        FX.render(r, scene, camera, Object.assign({ sun: st.sun }, st.fx));
       },
       // Screen point (CSS px) → world point on the plane z = zPlane
       unproject(view, sx, sy, zPlane = 0) {

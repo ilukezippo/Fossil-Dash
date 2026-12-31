@@ -90,6 +90,22 @@
       const st3 = api.stage({ fov: 38, sky: ['#120e0c', '#2a1e18'] }); const scene = st3.scene;
       st3.lights({ sky: '#ffe2c0', ground: '#2a1a12', hemi: 0.9, sun: '#ffd9a8', sunI: 2.4, sunPos: [-3, 6, 12], shadow: 12 });
       const torchL = new THREE.PointLight('#ff9a4a', 30, 18, 2); scene.add(torchL);
+      // effects (rebuilt with each level): cave walls, polished stone, a sunbeam through the roof, dust and torch embers
+      let fxg = null;
+      function buildFx(w, h) {
+        if (fxg) { fxg.sys.forEach(s => s.dispose()); scene.remove(fxg.g); }
+        const g = new THREE.Group(); scene.add(g); const sys = [];
+        FX.backdrop(g, { cx: w / 2, cy: -h / 2, w: w * 4 + 20, h: h * 4 + 20, holeW: w, holeH: h, z: -1.2, height: 7, rim: 3, seed: 21, ridge: 0.4, lift: 1.4,
+          colors: { low: '#2a2018', mid: '#4a3a2c', high: '#6e5c4c', peak: '#8a7a68', cliff: '#3a2e24' }, colorMax: 6 });
+        const mirror = FX.mirror(w, h, { strength: 0.3, blur: 0.45, base: 0.08, tint: '#ffd8b0' }); mirror.position.set(w / 2, -h / 2, 0.003); g.add(mirror);
+        const beam = FX.lightShaft(g, { color: '#ffe2b0', top: 0.6, bottom: Math.max(w, h) * 0.32, height: 9, intensity: 0.22 }); beam.rotation.x = -Math.PI / 2; beam.position.set(w * 0.4, -h * 0.45, 9);
+        sys.push(FX.particles(g, { preset: 'dust', up: 'z', box: [w * 0.4, -h * 0.45, 2.5, w * 0.7, h * 0.7, 5], count: 120 }));
+        for (const [x, y] of [[-0.6, 0.6], [w + 0.6, 0.6]]) { const fire = new THREE.Group(); fire.position.set(x, y - h - 0.6 + (y > 0 ? h : 0), 0); g.add(fire);
+          part(fire, G.cyl, M('#3a2a20'), [0, 0, 0.45], [0.18, 0.9, 0.18], [Math.PI / 2, 0, 0]); TK.glow(fire, '#ff8a3a', 2.4, 0.8, [0, 0, 1.05]);
+          sys.push(FX.particles(fire, { preset: 'embers', up: 'z', box: [0, 0, 1.0, 0.25, 0.25, 0.2], count: 70, vel: [[-0.2, 0.8, -0.2], [0.2, 1.6, 0.2]] })); }
+        fxg = { g, sys };
+      }
+      st3.fx = { rays: 0.6, rayColor: '#ffd8a8', bloom: 0.8, threshold: 0.85 };
       function build3d() {
         if (S3) scene.remove(S3.g);
         const g = new THREE.Group(); scene.add(g);
@@ -105,7 +121,7 @@
         const rocks = boxes.map(() => { const m = new THREE.Mesh(G.ico1, rockMat); m.scale.setScalar(0.42); m.castShadow = true; g.add(m); return m; });
         boxes.forEach((b, i) => rocks[i].position.set(b[0] + 0.5, -(b[1] + 0.5), 0.42));
         const hero = Models.create('caveman', { height: 1.35, yaw: -Math.PI / 2 }); g.add(hero.root); hero.root.rotation.x = Math.PI / 2; // stand up on the board (board z = up)
-        torchL.position.set(L.w / 2, -L.h / 2, 4);
+        torchL.position.set(L.w / 2, -L.h / 2, 4); buildFx(L.w, L.h); st3.fx.sun = new THREE.Vector3(L.w * 0.4, -L.h * 0.45, 20);
         S3 = { g, rocks, runes, hero, rockMat, rockLit, runeOn, runeOff, li };
       }
       load(li);

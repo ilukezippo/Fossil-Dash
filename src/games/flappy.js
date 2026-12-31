@@ -111,6 +111,15 @@
       const herd = []; for (let i = 0; i < 3; i++) { const sp = Models.create('bo', { height: 5, shadow: false, tint: '#2f4a40', castShadow: false, yaw: -0.3 }); sp.root.position.set(i * 30, 2, 0); add(sp.root, -22, 100); herd.push(sp); }
       const flock = []; for (let i = 0; i < 4; i++) { const sp = Models.create('ptero', { height: 1.2, shadow: false, tint: '#3a3048', castShadow: false, yaw: -0.2 }); sp.root.position.set(i * 9, 22 + i, 0); add(sp.root, -40, 60); flock.push(sp); }
       const sunM = new THREE.Mesh(G.disc, new THREE.MeshBasicMaterial({ color: '#fff4d8', fog: false })); sunM.scale.setScalar(7); scene.add(sunM); glow(sunM, '#ffe2a0', 6, 0.5);
+      // effects: procedural hills, a mirror lake, pollen drifting in the sun, god rays from the sun
+      const hills = FX.scrollTerrain(scene, { axis: 'x', tile: 240, d: 90, pos: [0, 1.6, -80], height: 26, scale: 0.018, ridge: 0.35, seed: 7,
+        colors: { low: '#5f9a48', mid: '#4f8a40', high: '#7a8a5a', peak: '#c8c0a0', cliff: '#6a5a44' }, flat: (x, z) => Math.min(1, Math.max(0, (-z - 8) / 30)) });
+      const lake = new THREE.Mesh(new THREE.PlaneGeometry(400, 7), M('#3a8ab0', { flatShading: false, roughness: 0.15, metalness: 0.1 })); lake.rotation.x = -Math.PI / 2; lake.position.set(0, 2.1, -20); scene.add(lake);
+      const lakeMirror = FX.mirror(400, 7, { strength: 0.75, blur: 0.1, base: 0.3, tint: '#bfe8ff' }); lakeMirror.rotation.x = -Math.PI / 2; lakeMirror.position.set(0, 2.11, -20); scene.add(lakeMirror);
+      const follow = new THREE.Group(); scene.add(follow);
+      FX.particles(follow, { preset: 'dust', box: [8, 10, -2, 50, 16, 14], count: 150, color: ['#fff8d0', '#ffe8a0', '#ffffff'], wind: [-0.6, 0, 0], size: [0.05, 0.11] });
+      let hillOff = 0;
+      st3.fx = { sun: sunM, rays: 0.55, rayColor: '#ffe8b8', bloom: 0.55, threshold: 0.95 };
       // the pterosaur
       const hero = Models.create('ptero', { height: 1.25, shadow: false, yaw: -0.3 }); scene.add(hero.root);
       // horsetail stalks
@@ -158,6 +167,7 @@
               api.gameOver({ score, reason: 'Hit a horsetail stalk', title: 'Flappy Ptero', stats: [['Medal', medal]] }); }
           }
           groundX += mv;
+          hillOff += mv / U * 0.25; hills.group.position.x = st3.target.x; hills.set(hillOff); lake.position.x = lakeMirror.position.x = follow.position.x = st3.target.x;
           for (const it of items) { it.o.position.x -= mv / U; const left = st3.target.x - 40 - (it.z < -60 ? 120 : 0); if (it.o.position.x < left) it.o.position.x += it.wrapW; }
           bird.rot = st === 'ready' ? 0 : Math.max(-0.5, Math.min(1.3, bird.vy / 500)); bird.flap = Math.max(0, bird.flap - dt);
           api.hud({ score, chips: [] });

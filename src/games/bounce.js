@@ -88,6 +88,16 @@
       const st3 = api.stage({ fov: 38, sky: ['#4b3bc6', '#c27ae0', '#ffc2a8'], fog: ['#d8a0d0', 30, 90] }); const scene = st3.scene;
       st3.lights({ sky: '#ffe6f0', ground: '#3a2a6a', hemi: 1.2, sun: '#fff0e0', sunI: 2.3, shadow: 18 });
       let S3 = null;
+      // effects: a far procedural range, a mirror lake behind the course, mist and bubbles, sun rays
+      const range = FX.scrollTerrain(scene, { axis: 'x', tile: 220, d: 70, pos: [0, -2, -95], height: 30, scale: 0.02, ridge: 0.7, seed: 17,
+        colors: { low: '#3a2a7a', mid: '#5a3a9a', high: '#8a5ab8', peak: '#ffc2e0', cliff: '#4a3488' } });
+      const water = new THREE.Mesh(new THREE.PlaneGeometry(600, 60), M('#5a3ab0', { flatShading: false, roughness: 0.1, metalness: 0.2 })); water.rotation.x = -Math.PI / 2; water.position.set(0, -0.2, -31); scene.add(water);
+      const waterMirror = FX.mirror(600, 60, { strength: 0.8, blur: 0.08, base: 0.35, tint: '#e8c8ff' }); waterMirror.rotation.x = -Math.PI / 2; waterMirror.position.set(0, -0.19, -31); scene.add(waterMirror);
+      const follow = new THREE.Group(); scene.add(follow);
+      FX.particles(follow, { preset: 'mist', box: [0, 1, -12, 70, 2, 16], count: 40 });
+      FX.particles(follow, { preset: 'bubbles', box: [0, 3, 1.5, 30, 6, 2], count: 70, color: ['#ffe8f8', '#ffd0f0', '#d8c8ff'] });
+      const sunS = FX.sun(scene, [0, 26, -140], '#ffe0c8', 46);
+      st3.fx = { sun: sunS, rays: 0.5, rayColor: '#ffd8e8', bloom: 0.6, threshold: 0.9 };
       const ballTex = Stage.canvasTex(128, 64, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ff7a6a'); g.addColorStop(1, '#c1121f'); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(255,255,255,.8)'; c.fillRect(0, h * 0.45, w, h * 0.1); c.fillRect(w * 0.48, 0, w * 0.06, h); });
       function build3d() {
         if (S3) scene.remove(S3.g);
@@ -169,6 +179,7 @@
           st3.frame(v, camx, rows / 2, vw, vh, { top: 0, bottom: 0, margin: 1 });
           st3.sun.position.set(camx - 6, 20, 14); st3.sun.target.position.set(camx, 5, 0);
           for (const it of S3.far) { it.o.position.x = it.x0 + camx * it.f; }
+          range.group.position.x = camx; range.set(camx * 0.85); water.position.x = waterMirror.position.x = follow.position.x = camx; sunS.position.x = camx + 14;
           // ball
           S3.ball.visible = !dead; S3.ball.position.set(bx, by, 0); S3.ball.rotation.z = -b.rot;
           S3.shadow.position.set(bx, Math.floor(by - 0.38) + 0.02, 0); S3.shadow.visible = !dead;

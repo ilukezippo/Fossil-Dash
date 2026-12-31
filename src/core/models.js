@@ -16,14 +16,19 @@ const Models = (() => {
     const acc = i => { const a = json.accessors[i], bv = json.bufferViews[a.bufferView], C = CT[a.componentType], o = (bv.byteOffset || 0) + (a.byteOffset || 0);
       return new C(bin.slice(o, o + a.count * N[a.type] * C.BYTES_PER_ELEMENT)); };
     const mats = (json.materials || []).map(m => { const p = m.pbrMetallicRoughness || {}, c = p.baseColorFactor || [1, 1, 1, 1];
-      const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(c[0], c[1], c[2]), roughness: p.roughnessFactor ?? 0.6, metalness: p.metallicFactor ?? 0, side: m.doubleSided ? THREE.DoubleSide : THREE.FrontSide });
+      // PBR: physical material on High/Ultra; eyes, visors and shells get a glossy clearcoat
+      const glossy = /eye|pupil|glint|highlight|visor|glass|helmet|shell|horn|claw|nail|nozzle/i.test(m.name || '');
+      const base = { color: new THREE.Color(c[0], c[1], c[2]), roughness: p.roughnessFactor ?? 0.6, metalness: p.metallicFactor ?? 0, side: m.doubleSided ? THREE.DoubleSide : THREE.FrontSide };
+      const mat = Quality.level === 'low' ? new THREE.MeshStandardMaterial(base)
+        : new THREE.MeshPhysicalMaterial(Object.assign(base, glossy ? { roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 } : { roughness: Math.max(0.45, base.roughness), clearcoat: 0.3, clearcoatRoughness: 0.45, sheen: 0.4, sheenRoughness: 0.6, sheenColor: new THREE.Color(1, 1, 1) }));
       if (m.alphaMode === 'BLEND' || c[3] < 1) { mat.transparent = true; mat.opacity = c[3]; mat.depthWrite = false; }
       mat.name = m.name || ''; return mat; });
     const meshes = json.meshes.map(m => m.primitives.map(p => { const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(acc(p.attributes.POSITION), 3));
       if (p.attributes.NORMAL != null) g.setAttribute('normal', new THREE.BufferAttribute(acc(p.attributes.NORMAL), 3));
       if (p.indices != null) g.setIndex(new THREE.BufferAttribute(acc(p.indices), 1));
-      return { geo: g, mat: mats[p.material] || new THREE.MeshStandardMaterial() }; }));
+      // high-poly: smooth subdivision of every part on High/Ultra
+      return { geo: Quality.P.subdiv && g.index ? FX.subdivide(g, Quality.P.subdiv) : g, mat: mats[p.material] || new THREE.MeshStandardMaterial() }; }));
     const build = i => { const n = json.nodes[i], o = new THREE.Group(); o.name = n.name || '';
       if (n.translation) o.position.fromArray(n.translation); if (n.rotation) o.quaternion.fromArray(n.rotation); if (n.scale) o.scale.fromArray(n.scale);
       if (n.mesh != null) meshes[n.mesh].forEach(p => { const me = new THREE.Mesh(p.geo, p.mat); me.name = o.name; o.add(me); });

@@ -413,6 +413,7 @@ const Arcade = (() => {
     refreshSettings() {
       const s = save.settings, on = v => v ? 'ON' : 'OFF';
       $('st-sfx').textContent = on(s.sfx); $('st-music').textContent = on(s.music); $('st-rumble').textContent = on(s.rumble); $('st-full').textContent = on(!!document.fullscreenElement);
+      $('st-gfx').textContent = Quality.label();
     },
   };
   document.addEventListener('focusin', e => { const r = UI.root(); if (r && r.contains(e.target)) UI.lastFocus[r.id] = e.target; });
@@ -439,6 +440,7 @@ const Arcade = (() => {
       case 'settings': UI.refreshSettings(); UI.open('g-settings'); break;
       case 's-sfx': save.settings.sfx = !save.settings.sfx; Sound.apply(); persist(); UI.refreshSettings(); break;
       case 's-music': save.settings.music = !save.settings.music; Sound.apply(); persist(); UI.refreshSettings(); break;
+      case 's-gfx': Quality.set(Quality.next()); break;
       case 's-rumble': save.settings.rumble = !save.settings.rumble; persist(); UI.refreshSettings(); rumble(0.5, 0.5, 150); break;
       case 's-full': toggleFullscreen(); break;
       case 'quit': window.fossil?.quit?.(); break;

@@ -56,6 +56,7 @@
         b.hp--; score += 10; api.sfx('brick');
         if (b.hp <= 0) {
           const x = LEFT + b.c * (BW + 2) + BW / 2, y = TOP + b.r * (BH + 2) + BH / 2; bricks = bricks.filter(o => o !== b); score += 40;
+          if (sparks) sparks.burst(new THREE.Vector3(x / U, -y / U, 0.3), 30, { color: b.k === 'X' ? '#ff4d4d' : ROWC[b.r % ROWC.length], vel: [[-3, -3, 1], [3, 3, 6]] });
           for (let i = 0; i < 10; i++) parts.push({ x, y, vx: (Math.random() - 0.5) * 300, vy: (Math.random() - 0.5) * 300, l: 0.6, col: b.k === 'X' ? '#ff4d4d' : ROWC[b.r % ROWC.length] });
           if (Math.random() < 0.16) { const keys = Object.keys(PU); caps.push({ x, y, k: keys[Math.floor(Math.random() * keys.length)] }); }
           if (b.k === 'X') { api.sfx('explode'); api.rumble(0.5, 0.3, 120); const near = bricks.filter(o => o.k !== 'S' && Math.abs(o.r - b.r) <= 1 && Math.abs(o.c - b.c) <= 1); near.forEach(o => { o.hp = 1; hitBrick(o); }); }
@@ -91,6 +92,14 @@
       st3.sun.target.position.set(LW / 2 / U, -LH / 2 / U, 0); st3.sun.position.set(LW / 2 / U - 4, -LH / 2 / U + 6, 16);
       const floorTex = Stage.canvasTex(300, 380, (c, w, h) => { c.fillStyle = '#121232'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(255,211,90,.08)'; for (let x = 0; x < w; x += 15) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } });
       const floor = new THREE.Mesh(new THREE.PlaneGeometry(LW / U, (LH - 40) / U), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.9 })); floor.position.set(LW / 2 / U, -(LH / 2 + 20) / U, 0); floor.receiveShadow = true; scene.add(floor);
+      // effects: amber canyon below, mirror-polished floor, dust in the light, sparks from bricks
+      const fw = LW / U, fh = (LH - 40) / U, fcx = LW / 2 / U, fcy = -(LH / 2 + 20) / U;
+      FX.backdrop(scene, { cx: fcx, cy: fcy, w: fw * 5, h: fh * 4, holeW: fw, holeH: fh, z: -9, height: 9, seed: 12, ridge: 0.6,
+        colors: { low: '#1a1030', mid: '#3a2238', high: '#7a4a30', peak: '#ffc06a', cliff: '#2a1a28' }, colorMax: 7 });
+      const mirror = FX.mirror(fw, fh, { strength: 0.55, blur: 0.2, base: 0.15 }); mirror.position.set(fcx, fcy, 0.004); scene.add(mirror);
+      FX.particles(scene, { preset: 'dust', up: 'z', box: [fcx, fcy, 2, fw + 2, fh + 2, 4], count: 160, color: ['#ffe2a8', '#ffd27a', '#ffb52e'] });
+      var sparks = FX.particles(scene, { preset: 'sparks', up: 'z', ground: 0.05, count: 400 });
+      st3.fx = { sun: new THREE.Vector3(fcx, 4, -25), rays: 0.5, rayColor: '#ffd8a0', bloom: 0.85, threshold: 0.8 };
       const wallM = MG('#ffd35a', 0.8); for (const [x, y, w, h] of [[-0.15, -(LH / 2 + 20) / U, 0.3, (LH - 40) / U], [LW / U + 0.15, -(LH / 2 + 20) / U, 0.3, (LH - 40) / U], [LW / 2 / U, -40 / U + 0.15, LW / U + 0.6, 0.3]]) part(scene, G.box, wallM, [x, y, 0.3], [w, h, 0.6], [0, 0, 0]);
       const floorGlow = part(scene, G.box, ADD('#7ee0ff', 0.5), [LW / 2 / U, wy(LH - 14), 0.1], [LW / U, 0.08, 0.2], [0, 0, 0], false);
       const brickM = new THREE.InstancedMesh(G.box, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.35, metalness: 0.1 }), 120); brickM.castShadow = brickM.receiveShadow = true; brickM.frustumCulled = false; scene.add(brickM);

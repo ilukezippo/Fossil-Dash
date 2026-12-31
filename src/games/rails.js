@@ -25,7 +25,15 @@
     const far = new THREE.Group(); scene.add(far);
     for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(G.cone5, M('#8a4a5a', { fog: true })); const h = 30 + Math.random() * 40; m.scale.set(20 + Math.random() * 20, h, 16); m.position.set((i % 2 ? 1 : -1) * (40 + Math.random() * 40), h / 2 - 2, -140 - Math.random() * 100); far.add(m); }
     const sunDisc = new THREE.Mesh(G.disc, new THREE.MeshBasicMaterial({ color: '#ffe0a0', fog: false })); sunDisc.scale.setScalar(14); sunDisc.position.set(-30, 40, -300); scene.add(sunDisc); glow(sunDisc, '#ffb070', 5, 0.6);
-    return { renderer, scene, camera, sleepers, blocks, bdat, NS, w: 0, h: 0 };
+    // effects: procedural canyon walls along the line, image-based lighting, dust and god rays from the low sun
+    const canyon = FX.scrollTerrain(scene, { axis: 'z', tile: 180, d: 180, pos: [0, -0.4, -90], height: 34, scale: 0.03, ridge: 0.75, seed: 9,
+      colors: { low: '#b9825a', mid: '#a8603e', high: '#c87a50', peak: '#f0c090', cliff: '#7a3a30' },
+      flat: (x) => { const a = Math.max(0, Math.abs(x) - 17) / 22; return Math.min(1, a * a); } });
+    FX.environment(renderer, scene, { stops: ['#5a6ab0', '#f4a274', '#7b5f55'], sunDir: new THREE.Vector3(-0.1, 0.13, -1), sunColor: '#ffd0a0' });
+    scene.children.forEach(o => { if (o.isHemisphereLight) o.intensity *= 0.6; });
+    FX.particles(camera, { preset: 'dust', box: [0, 0, -10, 24, 10, 16], count: 140, color: ['#ffe0b8', '#ffd0a0', '#fff0d8'] }); scene.add(camera);
+    const fx = { sun: sunDisc, rays: 0.65, rayColor: '#ffc890', bloom: 0.6, threshold: 0.9 };
+    return { renderer, scene, camera, sleepers, blocks, bdat, NS, canyon, fx, w: 0, h: 0 };
   }
 
   function buildTrain(len, moving) {
@@ -139,7 +147,7 @@
             c.m.position.z = c.z; c.m.position.y = c.y; c.m.rotation.y = t * 4; }
           for (const p of powers) { p.z += mv; p.m.position.z = p.z; p.m.rotation.y = t * 3; }
           nextRow -= mv; if (nextRow <= 0) spawnRow();
-          for (const b of R3.bdat) { b.z += mv; if (b.z > 10) b.z -= 350; }
+          R3.canyon.set(dist); for (const b of R3.bdat) { b.z += mv; if (b.z > 10) b.z -= 350; }
           // collisions with obstacles at the player's lane
           const pH = P.roll > 0 ? 0.7 : 1.5;
           for (const o of objs) {
@@ -172,7 +180,7 @@
           FossilChars.animate(rig, { dt: st === 'play' || P.dead ? undefined : 0, onGround: P.ground, dead: P.dead, duck: P.roll > 0, vy: P.vy, speed: 0.9 + speed / 40, yaw: Math.PI / 2 - Math.max(-0.6, Math.min(0.6, (LANES[P.lane] - P.x) * 0.45)) });
           const camY = 3.6 + P.y * 0.6, sh = P.stumble > 0 ? Math.sin(t * 60) * 0.06 : 0;
           camera.position.set(P.x * 0.6 + sh, camY, 6.8); camera.lookAt(P.x * 0.4, 1.2 + P.y * 0.5, -8);
-          renderer.render(scene, camera);
+          FX.render(renderer, scene, camera, R3.fx);
         },
         destroy() { scene.remove(world); scene.remove(rig.root); },
         debug: { P, add, get objs() { return objs; }, clear() { for (const o of objs) world.remove(o.mesh); objs = []; }, get st() { return st; } },

@@ -316,6 +316,7 @@ let parts = [];
 function puff(lx, ly, n, col, spd = 80, z = 0.3) {
   for (let i = 0; i < n && parts.length < NPART; i++) parts.push({ x: wx(lx), y: wy(ly), z: z + rand(-0.4, 0.4), vx: rand(-spd, spd * 0.4) / U, vy: rand(-spd * 0.2, spd) / U, vz: rand(-1, 1),
     life: rand(0.35, 0.8), t: 0, s: rand(0.05, 0.12), c: new THREE.Color(col), rot: rand(0, 6) });
+  if (typeof sparkFx !== 'undefined' && n >= 6) sparkFx.burst(new THREE.Vector3(wx(lx), wy(ly), z), Math.min(30, n * 2), { color: col, vel: [[-spd / U, 0.5, -1.5], [spd / U * 0.4, spd / U * 1.2, 1.5]] });
 }
 
 /* weather points */
@@ -323,6 +324,28 @@ const NW = 260; const wGeo = new THREE.BufferGeometry(); wGeo.setAttribute('posi
 const wMat = new THREE.PointsMaterial({ color: '#ffffff', size: 0.09, transparent: true, opacity: 0.8, depthWrite: false });
 const weather = new THREE.Points(wGeo, wMat); weather.frustumCulled = false; scene.add(weather);
 const wData = Array.from({ length: NW }, () => ({ x: rand(-5, 35), y: rand(-0.5, 9), z: rand(-12, 5), v: rand(0.3, 1), ph: rand(0, 6) }));
+
+/* graphics effects: per-world procedural ranges, a reflective wet band, simulated particles, god rays, image-based light */
+const FXD = { terr: {}, sys: {}, off: 0, envFor: -1 };
+const fxFollow = new THREE.Group(); scene.add(fxFollow);
+const wetMirror = FX.mirror(220, 9, { strength: 0.5, blur: 0.18, base: 0.15 }); wetMirror.rotation.x = -Math.PI / 2; wetMirror.position.set(0, -0.05, TRACK_Z0 - 7); fxFollow.add(wetMirror);
+const sparkFx = FX.particles(scene, { preset: 'sparks', ground: 0.02, count: 420 });
+const FX_PRESET = { dust: 'dust', snow: 'snow', ember: 'embers', motes: 'fireflies' };
+function biomeFx(bi) {
+  const B = BIOMES[bi];
+  if (!FXD.terr[bi]) {
+    const peak = B.id === 'glacier' ? '#ffffff' : B.id === 'caldera' ? '#ff6a2a' : B.id === 'neon' ? '#ff5fd2' : B.sky[1];
+    FXD.terr[bi] = FX.scrollTerrain(scene, { axis: 'x', tile: 260, d: 140, pos: [0, -0.3, TRACK_Z0 - 95], height: B.id === 'dunes' ? 18 : B.id === 'neon' ? 22 : 40,
+      scale: B.id === 'dunes' ? 0.012 : 0.022, ridge: B.id === 'dunes' ? 0.05 : B.id === 'glacier' ? 0.8 : 0.6, seed: 50 + bi, faceted: B.id === 'neon',
+      colors: { low: B.groundDark, mid: B.mid, high: B.far, peak, cliff: B.far }, flat: (x, z) => Math.min(1, Math.max(0, (z + 60) / -40 + 1.2)) });
+    const extra = B.fx === 'ember' ? FX.particles(fxFollow, { preset: 'ash', box: [0, 6, -4, 40, 12, 14], count: 120 }) : null;
+    const main = FX.particles(fxFollow, { preset: FX_PRESET[B.fx] || 'dust', box: [0, 4.5, -3, 40, 10, 14], count: B.fx === 'snow' ? 320 : 180,
+      color: B.fx === 'motes' ? ['#7ff3ff', '#ff5fd2', '#c8a8ff'] : B.fx === 'dust' ? [B.fxColor, B.fxColor, '#ffffff'] : undefined, wind: B.fx === 'snow' ? [-1.2, 0, 0] : [-0.6, 0, 0] });
+    FXD.sys[bi] = [main, extra].filter(Boolean);
+  }
+  for (const k in FXD.terr) { const on = +k === bi; FXD.terr[k].group.visible = on; FXD.sys[k].forEach(s => s.points.visible = on); }
+}
+const dashFx = { sun: sunDisc, rays: 0.5, rayColor: '#ffd8a0', bloom: 0.65, threshold: 0.9 };
 
 function buildChar(id) { const R = FossilChars.build(id); R.aura = glow(R.root, charById(id).pal.accent, 2.2, 0.0, [0.3, 0.6, 0], false); return R; }
 let Rig = null, rigId = null;
@@ -423,6 +446,12 @@ function applyAtmo(dt) {
   grid.material.opacity = lerp(A.id === 'neon' ? 0.35 : 0, B.id === 'neon' ? 0.35 : 0, t);
   wMat.color.set(B.fxColor); wMat.opacity = B.fx === 'snow' ? 0.95 : B.fx === 'dust' ? 0.35 : 0.85; wMat.size = B.fx === 'snow' ? 0.11 : 0.07;
   renderer.toneMappingExposure = B.id === 'glacier' ? lerp(1, 0.92, t) : 1;
+  if (FXD.shown !== Atmo.to) { FXD.shown = Atmo.to; biomeFx(Atmo.to); }
+  dashFx.rayColor = B.sun; dashFx.rays = B.id === 'neon' ? 0.35 : B.id === 'glacier' ? 0.4 : 0.6; dashFx.bloom = B.id === 'neon' || B.id === 'caldera' ? 0.95 : 0.6;
+  wetMirror.material && wetMirror.material.uniforms && wetMirror.material.uniforms.strength && (wetMirror.material.uniforms.strength.value = B.id === 'glacier' ? 0.75 : B.id === 'neon' ? 0.65 : 0.4);
+  if (t >= 1 && FXD.envFor !== Atmo.to && Quality.level !== 'low') { FXD.envFor = Atmo.to;
+    FX.environment(renderer, scene, { stops: [B.sky[0], B.sky[1], B.groundDark], sunDir: new THREE.Vector3(0.5, 0.35, -1), sunColor: B.sun }); }
+  if (Quality.level !== 'low') hemi.intensity *= 0.6;
   document.documentElement.style.setProperty('--accent', B.accent);
 }
 function setBiomeVisual(bi, instant) {
@@ -914,8 +943,9 @@ const Game = {
       if (f.y < -0.5) f.y = 9; if (f.y > 9) f.y = -0.5; f.x = ((f.x - L) % Wd + Wd) % Wd + L;
       pos[i * 3] = f.x; pos[i * 3 + 1] = f.y; pos[i * 3 + 2] = f.z; }
     wGeo.attributes.position.needsUpdate = true;
+    weather.visible = Quality.level === 'low'; FXD.off += moveU; fxFollow.position.x = CAM.x; const TT = FXD.terr[Atmo.to]; if (TT) { TT.group.position.x = CAM.x; TT.set(FXD.off * 0.6); }
 
-    renderer.render(scene, camera);
+    FX.render(renderer, scene, camera, dashFx);
   },
   animateRig(dt) {
     if (!Rig) return;

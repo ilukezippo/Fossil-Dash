@@ -138,7 +138,25 @@
       const holdDim = part(scene, G.box, new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.45 }), [-8.3, 7.4, 0.6], [3.4, 2.8, 0.05], [0, 0, 0], false);
       const lblMat = t => new THREE.MeshBasicMaterial({ map: Stage.canvasTex(256, 64, (c, w, h) => { c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '700 30px "JetBrains Mono", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, w / 2, h / 2); }), transparent: true });
       const lbl = (t, x, y) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), lblMat(t)); m.position.set(x, y, -0.5); scene.add(m); }; lbl('HOLD', -8.3, 9.4); lbl('NEXT', 8.3, 9.6);
+      // effects per theme: a landscape behind the well, glossy floor, themed particles, light shafts
+      const FXT = { 'Amber Cave': { c: ['#1a0f0a', '#3a2214', '#6a3a1a', '#ffaa50', '#24140c'], p: 'embers' }, 'Glacier Hall': { c: ['#0e2238', '#2a4a6e', '#8ab4d8', '#ffffff', '#1a3450'], p: 'snow' },
+        'Fern Jungle': { c: ['#0a1a0c', '#1d3a20', '#3a6a2a', '#a8e07a', '#12260f'], p: 'fireflies' }, 'Lava Forge': { c: ['#1a0505', '#3a0e0a', '#6a1a10', '#ff5a1f', '#200808'], p: 'embers' },
+        'Neon Orbit': { c: ['#05041a', '#160a3a', '#3a1a7a', '#ff2fd0', '#0a0628'], p: 'dust' }, 'Desert Dusk': { c: ['#2a1830', '#6a3a4a', '#c87a4a', '#ffd35a', '#3a2030'], p: 'dust' } };
+      const fxSets = {};
+      function themeFx(th) {
+        for (const k in fxSets) fxSets[k].g.visible = false;
+        if (!fxSets[th.name]) { const g = new THREE.Group(); scene.add(g); const d = FXT[th.name];
+          FX.backdrop(g, { cx: 0, cy: -2, w: 90, h: 60, holeW: COLS + 10, holeH: VIS + 2, z: -14, height: 12, rim: 10, seed: 40 + Object.keys(fxSets).length, ridge: 0.65,
+            colors: { low: d.c[0], mid: d.c[1], high: d.c[2], peak: d.c[3], cliff: d.c[4] }, colorMax: 9 });
+          const floorM = new THREE.Mesh(new THREE.PlaneGeometry(40, 14), M(th.back, { flatShading: false, roughness: 0.35 })); floorM.rotation.x = -Math.PI / 2; floorM.position.set(0, -VIS / 2 - 0.42, 5); g.add(floorM);
+          const mir = FX.mirror(40, 14, { strength: 0.55, blur: 0.2, base: 0.2 }); mir.rotation.x = -Math.PI / 2; mir.position.set(0, -VIS / 2 - 0.41, 5); g.add(mir);
+          const sys = FX.particles(g, { preset: d.p, box: [0, 1, 1, 30, 24, 8], count: 150, color: d.p === 'dust' ? [d.c[3], d.c[3], d.c[2]] : undefined });
+          fxSets[th.name] = { g, sys }; }
+        fxSets[th.name].g.visible = true;
+        st3.fx = { sun: new THREE.Vector3(0, 14, -40), rays: 0.5, rayColor: th.frame, bloom: 0.8, threshold: 0.8 };
+      }
       function applyLevel() {
+        themeFx(THEMES[(level - 1) % THEMES.length]);
         const th = THEMES[(level - 1) % THEMES.length], song = SONGS[(level - 1) % SONGS.length];
         st3.setSky(th.sky); frameMat.color.set(th.frame); frameMat.emissive.set(th.frame); back.material = M(th.back, { flatShading: false }); st3.hemi.color.set(th.light);
         if (level > 1) { api.music(song); api.tempo(1 + Math.min(0.3, Math.floor((level - 1) / SONGS.length) * 0.1)); api.banner(`Level ${level} · ${th.name}`, song.name); }

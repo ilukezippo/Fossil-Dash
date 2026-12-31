@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1.0 — 2026-12-31
+
+Big graphics upgrade for all ten games.
+
+- **Procedural terrain:** generated mountain ranges, canyons and landscapes behind every game, different for each Fossil Dash world and each Fossil Blocks theme
+- **Reflections:** lakes in Flappy Ptero and Red Bounce, polished floors in Jetpack Jax and Fossil Blocks, glossy boards in Snake, Breaker and Pinball, wet sand and ice in Fossil Dash
+- **Volumetric lighting:** god rays from the sun and lights, real light shafts under the Jetpack lamps and through the Cave Pusher roof, bloom on neon and bright objects
+- **Particles:** dust, snow, embers, ash, fireflies, mist and bubbles, plus sparks from bricks, bumpers, food, jetpack exhaust and landings
+- **Smoother, more detailed models:** characters are subdivided, props have rounded edges and more detail
+- **Realistic materials:** lighting from the sky, glossy eyes and shells, softer skin, fine surface detail
+- **New Graphics setting** (Low / High / Ultra) in Settings, picked automatically for your device
+
 ## 2.0.2 — 2026-12-13
 
 - **Fixed:** the Sign in screen now shows when you're signed in (and any sign-in error) straight away, instead of only after reopening it
